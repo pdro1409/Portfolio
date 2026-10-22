@@ -1,0 +1,270 @@
+/*
+ * DOOM (Freedoom) dentro de uma janela do XP: tela preta que ocupa o corpo
+ * da janela, jogo sempre em 4:3 com tarja preta e uma barra de status do XP
+ * embaixo com os controles. Tudo prefixado com doom- para não vazar.
+ */
+
+.doom {
+  --doom-black: #000;
+  --doom-text: #e8e8e8;
+  --doom-muted: #9a9a9a;
+  --doom-red: #c8102e;
+  --doom-status: #ece9d8;
+  --doom-status-edge: #aca899;
+  --doom-link: #0b3fbf;
+  --doom-button-edge: #003c74;
+  --doom-progress: #2fb52f;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--doom-black);
+  font-family: var(--font-ui, Tahoma, "Segoe UI", Verdana, sans-serif);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- Palco: centraliza a tela 4:3 e o resto vira tarja preta ---------- */
+
+.doom-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--doom-black);
+  container-type: size;
+}
+
+.doom-screen {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 4 / 3));
+  aspect-ratio: 4 / 3;
+  background: var(--doom-black);
+}
+
+.doom-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--doom-black);
+}
+
+/* ---------- Telas de carregando, jogar e erro por cima do jogo ---------- */
+
+.doom-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  color: var(--doom-text);
+  background: radial-gradient(ellipse at center, #2a0a0a 0%, var(--doom-black) 70%);
+}
+
+.doom-overlay small {
+  font-size: 11px;
+  color: var(--doom-muted);
+}
+
+.doom-title {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.4;
+  text-shadow: 0 0 6px var(--doom-red);
+}
+
+.doom-detail {
+  max-width: 90%;
+  max-height: 4.5em;
+  overflow: auto;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+  color: var(--doom-muted);
+}
+
+/* Botão no estilo do XP: borda azul-escura arredondada e fundo claro. */
+.doom-button {
+  min-width: 96px;
+  padding: 5px 18px;
+  border: 1px solid var(--doom-button-edge);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 12px;
+  color: #000;
+  background: linear-gradient(180deg, #fff 0%, #ecebe6 86%, #d6d0c5 100%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.doom-button:hover {
+  box-shadow:
+    inset 0 0 0 2px #f8b636,
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.doom-button:active {
+  background: linear-gradient(180deg, #e3e1d9 0%, #f0efea 100%);
+}
+
+.doom-button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 2px #98b8ea;
+}
+
+/* Barra de progresso verde em blocos, como a do XP. */
+.doom-progress {
+  width: min(260px, 80%);
+  height: 14px;
+  padding: 2px;
+  border: 1px solid #686868;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.doom-progress span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--doom-progress) 0 8px,
+    transparent 8px 10px
+  );
+  transition: width 0.2s linear;
+}
+
+/* ---------- Barra de status: uma linha com controles e créditos ---------- */
+
+.doom-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 3px 8px;
+  border-top: 1px solid var(--doom-status-edge);
+  font-size: 11px;
+  line-height: 16px;
+  color: #000;
+  background: var(--doom-status);
+}
+
+.doom-hint {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.doom-bar a {
+  flex-shrink: 0;
+  color: var(--doom-link);
+}
+
+.doom-bar a:focus-visible {
+  outline: 1px dotted #000;
+}
+
+/* Botão "Controles": pequeno, no estilo dos botões de barra do XP. */
+.doom-bar-button {
+  flex-shrink: 0;
+  padding: 0 8px;
+  border: 1px solid var(--doom-status-edge);
+  border-radius: 2px;
+  font: inherit;
+  line-height: 16px;
+  color: #000;
+  background: linear-gradient(180deg, #fff 0%, var(--doom-status) 100%);
+  cursor: pointer;
+}
+
+.doom-bar-button:hover {
+  border-color: var(--doom-button-edge);
+}
+
+.doom-bar-button[aria-expanded="true"] {
+  background: linear-gradient(180deg, #d6d0c5 0%, var(--doom-status) 100%);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.15);
+}
+
+.doom-bar-button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -3px;
+}
+
+/* ---------- Faixa de controles: entre o jogo e a barra, nunca por cima ---------- */
+
+.doom-controls {
+  flex-shrink: 0;
+  max-height: 40%;
+  overflow-y: auto;
+  padding: 6px 8px 4px;
+  border-top: 1px solid var(--doom-status-edge);
+  font-size: 11px;
+  line-height: 16px;
+  color: #000;
+  background: var(--doom-status);
+}
+
+.doom-controls[hidden] {
+  display: none;
+}
+
+.doom-controls-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 2px 16px;
+  margin: 0;
+}
+
+.doom-controls-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.doom-controls-row dt {
+  min-width: 0;
+}
+
+.doom-controls-row dd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 3px;
+  margin: 0;
+}
+
+/* Tecla com relevo, como as do teclado na Ajuda do Windows. */
+.doom-controls kbd {
+  padding: 0 4px;
+  border: 1px solid var(--doom-status-edge);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 10px;
+  white-space: nowrap;
+  background: #fff;
+}
+
+.doom-controls-note {
+  margin: 4px 0 0;
+  color: #444;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doom-progress span {
+    transition: none;
+  }
+}

@@ -1,0 +1,403 @@
+/*
+ * Paciência no visual do XP: feltro verde, cartas brancas desenhadas só com
+ * CSS e verso azul em treliça. O tamanho das cartas vem de --sol-w/--sol-h,
+ * que o componente calcula a partir da largura da janela. Tudo prefixado
+ * com sol- para não vazar.
+ */
+
+.sol {
+  --sol-w: 71px;
+  --sol-h: 96px;
+  --sol-gap: 10px;
+  --sol-felt: #0b7a2e;
+  --sol-felt-light: #16903c;
+  --sol-felt-dark: #065c20;
+  --sol-chrome: #ece9d8;
+  --sol-chrome-line: #aca899;
+  --sol-highlight: #316ac5;
+  --sol-red: #d0021b;
+  --sol-black: #111;
+  --sol-back: #1f4fbf;
+  --sol-back-dark: #163a91;
+  --sol-focus: #ffde3b;
+  --sol-radius: calc(var(--sol-w) * 0.07);
+  --sol-ui-font: 11px/1.3 Tahoma, Verdana, sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--sol-felt);
+  font: var(--sol-ui-font);
+  color: #000;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- Menu "Jogo" ---------- */
+
+.sol-menubar {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  padding: 1px 2px;
+  background: var(--sol-chrome);
+  border-bottom: 1px solid var(--sol-chrome-line);
+}
+
+.sol-menu-trigger {
+  padding: 2px 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+.sol-menu-trigger:hover,
+.sol-menu-trigger[aria-expanded="true"],
+.sol-menu-trigger:focus-visible {
+  outline: none;
+  background: var(--sol-highlight);
+  color: #fff;
+}
+
+.sol-menu {
+  position: absolute;
+  top: 100%;
+  left: 2px;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 2px;
+  background: #fff;
+  border: 1px solid var(--sol-chrome-line);
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.sol-menu button {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  padding: 3px 8px 3px 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.sol-menu button:hover:not(:disabled),
+.sol-menu button:focus-visible {
+  outline: none;
+  background: var(--sol-highlight);
+  color: #fff;
+}
+
+.sol-menu button:disabled {
+  color: var(--sol-chrome-line);
+}
+
+.sol-menu kbd {
+  padding-left: 18px;
+  font: inherit;
+}
+
+.sol-check {
+  text-align: center;
+  font-weight: bold;
+}
+
+.sol-menu hr {
+  margin: 3px 1px;
+  border: 0;
+  border-top: 1px solid var(--sol-chrome-line);
+}
+
+/* ---------- Mesa ---------- */
+
+.sol-table {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sol-gap);
+  padding: var(--sol-gap);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%, var(--sol-felt-light) 0%, var(--sol-felt) 55%, var(--sol-felt-dark) 100%);
+}
+
+.sol-row {
+  display: grid;
+  grid-template-columns: repeat(7, var(--sol-w));
+  column-gap: var(--sol-gap);
+  justify-content: center;
+}
+
+/* As colunas ocupam toda a altura que sobra: é a área de soltar do arrasto. */
+.sol-tableau {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.sol-pile {
+  position: relative;
+  width: var(--sol-w);
+  height: var(--sol-h);
+}
+
+.sol-column {
+  height: 100%;
+}
+
+/* ---------- Casas vazias ---------- */
+
+.sol-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--sol-w);
+  height: var(--sol-h);
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  border-radius: var(--sol-radius);
+  background: rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.75);
+  font: calc(var(--sol-w) * 0.45) / 1 Tahoma, Verdana, sans-serif;
+}
+
+/* ---------- Cartas ---------- */
+
+.sol-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--sol-w);
+  height: var(--sol-h);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #222;
+  border-radius: var(--sol-radius);
+  background: #fff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  color: var(--sol-black);
+  font-family: Tahoma, Verdana, "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+  text-align: left;
+  cursor: default;
+  /* Sem isso o toque rola a página em vez de arrastar a carta. */
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sol-card.is-red {
+  color: var(--sol-red);
+}
+
+.sol-corner {
+  position: absolute;
+  top: calc(var(--sol-w) * 0.05);
+  left: calc(var(--sol-w) * 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.sol-corner.is-flipped {
+  top: auto;
+  left: auto;
+  right: calc(var(--sol-w) * 0.06);
+  bottom: calc(var(--sol-w) * 0.05);
+  transform: rotate(180deg);
+}
+
+.sol-rank {
+  font-size: calc(var(--sol-w) * 0.2);
+  font-weight: bold;
+  letter-spacing: -0.06em;
+}
+
+.sol-suit {
+  font-size: calc(var(--sol-w) * 0.17);
+}
+
+.sol-pip {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--sol-w) * 0.52);
+  line-height: 1;
+}
+
+/* Figuras: um quadro com moldura dourada, a letra e o naipe. */
+.sol-court {
+  position: absolute;
+  inset: 20% 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(45deg, rgba(212, 160, 23, 0.18) 0 2px, transparent 2px 5px),
+    linear-gradient(#fffaf0, #f6e7b8);
+  box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #d4a017;
+  line-height: 1;
+}
+
+.sol-court-rank {
+  font: bold calc(var(--sol-w) * 0.34) / 1 Georgia, "Times New Roman", serif;
+}
+
+.sol-court-suit {
+  font-size: calc(var(--sol-w) * 0.24);
+}
+
+/* Verso clássico: treliça azul com borda branca. */
+.sol-back {
+  background-color: var(--sol-back);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.24) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.24) 0 1px, transparent 1px 5px),
+    radial-gradient(circle at 50% 50%, #3d72e6, var(--sol-back-dark));
+  box-shadow:
+    inset 0 0 0 calc(var(--sol-w) * 0.05) #fff,
+    inset 0 0 0 calc(var(--sol-w) * 0.05 + 1px) var(--sol-back-dark),
+    0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+/* O monte ganha uma sombra mais funda quanto mais cartas tem. */
+.sol-stock {
+  --sol-depth: 1;
+  box-shadow:
+    inset 0 0 0 calc(var(--sol-w) * 0.05) #fff,
+    inset 0 0 0 calc(var(--sol-w) * 0.05 + 1px) var(--sol-back-dark),
+    calc(var(--sol-depth) * 1px) calc(var(--sol-depth) * 1px) 0 #0d2a6e;
+  cursor: pointer;
+}
+
+/* Selecionada por clique: cores invertidas, como no XP. */
+.sol-card.is-selected {
+  filter: invert(1);
+}
+
+/* A original some enquanto a cópia segue o ponteiro. */
+.sol-card.is-lifted {
+  opacity: 0;
+}
+
+button.sol-card:focus-visible,
+.sol-slot:focus-visible {
+  outline: 2px solid var(--sol-focus);
+  outline-offset: 1px;
+}
+
+/* ---------- Arrasto ---------- */
+
+.sol-drag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: var(--sol-w);
+  pointer-events: none;
+}
+
+.sol-drag .sol-card {
+  box-shadow: 2px 4px 7px rgba(0, 0, 0, 0.45);
+}
+
+.sol-drag.is-returning {
+  transition: transform 160ms ease-out;
+}
+
+/* ---------- Vitória ---------- */
+
+.sol-cascade {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.sol-dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 50;
+  min-width: 220px;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #003c74;
+  border-radius: 6px;
+  background: var(--sol-chrome);
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.sol-dialog p {
+  margin: 0 0 6px;
+}
+
+.sol-dialog-title {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.sol-dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sol-dialog-actions button {
+  min-width: 75px;
+  padding: 3px 12px;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: linear-gradient(#fff, var(--sol-chrome));
+  font: inherit;
+  color: #000;
+}
+
+.sol-dialog-actions button:hover {
+  box-shadow: inset 0 0 0 2px #f8b330;
+}
+
+.sol-dialog-actions button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+/* ---------- Barra de status ---------- */
+
+.sol-status {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+  padding: 2px 10px;
+  border-top: 1px solid var(--sol-chrome-line);
+  background: var(--sol-chrome);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-drag.is-returning {
+    transition: none;
+  }
+}

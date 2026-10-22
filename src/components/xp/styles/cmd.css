@@ -1,0 +1,79 @@
+/*
+ * Prompt de comando: o console preto do XP. As cores vêm de variáveis para o
+ * comando `color` repintar a janela inteira de uma vez.
+ */
+
+.cmd {
+  --cmd-fg: #c0c0c0;
+  --cmd-bg: #000000;
+
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  padding: 4px 6px;
+  background: var(--cmd-bg);
+  color: var(--cmd-fg);
+  font-family: "Lucida Console", Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 13px;
+  line-height: 1.25;
+  cursor: text;
+  scrollbar-color: #808080 #1a1a1a;
+}
+
+.cmd-line,
+.cmd-input-row {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Linha vazia ainda ocupa a altura de uma linha, como no console. */
+.cmd-line:empty::before {
+  content: "\00a0";
+}
+
+.cmd-input-row {
+  position: relative;
+}
+
+/* O input real fica por cima, invisível: recebe teclado, foco e leitor de tela. */
+.cmd-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  opacity: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  /* 16px evita o zoom automático do Safari no iPhone ao focar. */
+  font-size: 16px;
+}
+
+/* Sem foco o cursor some (o caractere sob ele continua), como no console inativo. */
+.cmd:focus-within .cmd-cursor {
+  background: var(--cmd-fg);
+  color: var(--cmd-bg);
+  animation: cmd-blink 1.06s steps(1) infinite;
+}
+
+@keyframes cmd-blink {
+  50% {
+    background: transparent;
+    color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmd:focus-within .cmd-cursor {
+    animation: none;
+  }
+}
+
+.cmd::selection,
+.cmd *::selection {
+  background: var(--cmd-fg);
+  color: var(--cmd-bg);
+}

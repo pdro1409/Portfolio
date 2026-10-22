@@ -1,0 +1,44 @@
+---
+import SeoHead from "../components/SeoHead.astro";
+import { getContent, PROFILE, type Locale } from "../data/content";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const simpleHref = locale === "pt" ? "/" : "/en/";
+---
+
+<!doctype html>
+<html lang={locale === "pt" ? "pt-BR" : "en"}>
+  <head>
+    <SeoHead locale={locale} kind="xp" />
+  </head>
+
+  <body class="xp-page">
+    <!--
+      O desktop é todo em JS. Este resumo é o que buscadores, leitores de tela
+      e quem está sem JS recebem, com o caminho para a versão em texto.
+    -->
+    <main class="resumo">
+      <h1>{PROFILE.name}</h1>
+      <p>{t.meta.description}</p>
+      <p><a href={simpleHref}>{t.hero.statement}</a></p>
+    </main>
+
+    <slot />
+
+    <style>
+      .resumo {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+/*
+ * Vidro de um CRT de 17" do começo dos anos 2000, por cima de tudo depois que
+ * a câmera entra na tela: linhas de varredura, a grade RGB da máscara, as
+ * bordas que escurecem e os cantos arredondados do tubo. Não pega o mouse.
+ */
+.crt {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  border-radius: 22px / 18px;
+  /* A sombra que vaza para fora pinta de preto só os cantos, onde o tubo curva. */
+  box-shadow:
+    0 0 0 80px #050505,
+    inset 0 0 160px rgba(0, 0, 0, 0.42),
+    inset 0 0 22px rgba(0, 0, 0, 0.55);
+  animation: crt-in 0.8s ease-out both;
+}
+
+/* Linhas de varredura e a grade de fósforo vermelho, verde e azul. */
+.crt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.11) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 40, 40, 0.035) 0 1px,
+      rgba(40, 255, 40, 0.03) 1px 2px,
+      rgba(40, 40, 255, 0.035) 2px 3px
+    );
+}
+
+/* Reflexo do vidro curvo e a leve oscilação de brilho do tubo. */
+.crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 70% 55% at 30% 18%, rgba(255, 255, 255, 0.07), transparent 70%),
+    radial-gradient(ellipse at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.28) 100%);
+  animation: crt-flicker 7s steps(1) infinite;
+}
+
+@keyframes crt-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  47% {
+    opacity: 0.9;
+  }
+  48% {
+    opacity: 1;
+  }
+  83% {
+    opacity: 0.94;
+  }
+  84% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt,
+  .crt::after {
+    animation: none;
+  }
+}

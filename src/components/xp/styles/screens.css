@@ -1,0 +1,291 @@
+/*
+ * Telas de tela cheia: o boot do XP e a tela de boas-vindas em vidro.
+ * O PC da entrada fica em pc.css.
+ */
+
+:root {
+  --font-ui: Tahoma, "Segoe UI", Verdana, "DejaVu Sans", sans-serif;
+  --font-title: "Trebuchet MS", "Segoe UI", "DejaVu Sans", sans-serif;
+  --font-start: "Franklin Gothic Medium", "Trebuchet MS", "Segoe UI", sans-serif;
+  --xp-blue: #245edb;
+  --xp-blue-deep: #0a2a8a;
+  --xp-green: #3c9a2a;
+  --xp-orange: #f39a2b;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body.xp-page {
+  overflow: hidden;
+  background: #101318;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.simple-link {
+  position: fixed;
+  left: 16px;
+  bottom: 14px;
+  z-index: 50;
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.simple-link a {
+  color: rgba(255, 255, 255, 0.88);
+  text-underline-offset: 3px;
+}
+
+/* ---------- Boot ---------- */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  cursor: progress;
+}
+
+.boot-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.boot-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cobre a barrinha parada da imagem e desenha a que corre. */
+.boot-bar {
+  position: absolute;
+  overflow: hidden;
+  background: #000;
+  border-radius: 2px;
+}
+
+.boot-bar span {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  left: 0;
+  width: 22%;
+  background:
+    linear-gradient(90deg, transparent 0 4%, #000 4% 8%, transparent 8% 37%, #000 37% 41%, transparent 41% 70%, #000 70% 74%, transparent 74% 100%),
+    linear-gradient(180deg, #b6ccff 0%, #3a6cf0 45%, #1f45c9 100%);
+  animation: boot-run 1.7s linear infinite;
+}
+
+@keyframes boot-run {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(460%);
+  }
+}
+
+/* ---------- Boas-vindas ---------- */
+
+.welcome {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 11vh 1fr 13vh;
+  overflow: hidden;
+  color: #fff;
+  animation: fade-in 0.6s ease;
+  isolation: isolate;
+}
+
+/* Bliss desfocado e tingido de azul, por baixo de todo o vidro. */
+.welcome::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(40, 90, 210, 0.55), rgba(20, 60, 170, 0.6)),
+    url("/xp/bliss.jpg") center / cover;
+  filter: blur(26px) saturate(1.2);
+}
+
+.welcome-band {
+  background: linear-gradient(180deg, rgba(8, 36, 130, 0.55), rgba(6, 30, 110, 0.5));
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.welcome-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 clamp(16px, 4vw, 48px);
+  box-shadow: inset 0 2px 0 rgba(243, 154, 43, 0.75);
+}
+
+.welcome-foot p {
+  max-width: 44ch;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.welcome-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vw, 56px);
+  padding: 0 16px;
+}
+
+.welcome-brand {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+
+.welcome-brand img {
+  width: 72px;
+  height: 72px;
+}
+
+.welcome-word {
+  margin: 4px 0 0;
+  font-family: var(--font-title);
+  font-size: clamp(34px, 4.5vw, 52px);
+  font-weight: bold;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 8px rgba(0, 0, 40, 0.45);
+}
+
+.welcome-word sup {
+  margin-left: 2px;
+  font-size: 0.45em;
+  color: var(--xp-orange);
+}
+
+.welcome-title {
+  margin: 10px 0 0;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.welcome-divider {
+  align-self: stretch;
+  width: 1px;
+  margin: 8vh 0;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+}
+
+.welcome-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(380px, 80vw);
+  padding: 14px 18px;
+  border-radius: 20px;
+  font: inherit;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.welcome-user:hover,
+.welcome-user:focus-visible {
+  transform: translateY(-2px);
+  --tint: rgba(255, 190, 90, 0.32);
+  outline: none;
+}
+
+.welcome-user img {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 50, 0.4);
+}
+
+.welcome-name {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.welcome-role {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  opacity: 0.88;
+}
+
+.welcome-off {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.welcome-off img {
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #ff9a7a, #d8381a 70%);
+  box-shadow: 0 2px 8px rgba(120, 20, 0, 0.5);
+}
+
+.welcome-off:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (max-width: 720px) {
+  .welcome-main {
+    flex-direction: column;
+  }
+  .welcome-brand {
+    justify-items: center;
+    text-align: center;
+  }
+  .welcome-divider {
+    display: none;
+  }
+  .welcome-foot p {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome,
+  .boot-bar span {
+    animation: none;
+  }
+}

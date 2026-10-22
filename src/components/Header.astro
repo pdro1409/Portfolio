@@ -16,6 +16,8 @@ const links = [
 ];
 
 const outraLingua = locale === "pt" ? "/en/" : "/";
+// Língua de destino do link, para buscadores e leitores de tela.
+const outraLinguaCodigo = locale === "pt" ? "en" : "pt-BR";
 ---
 
 <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-sm">
@@ -39,6 +41,8 @@ const outraLingua = locale === "pt" ? "/en/" : "/";
       }
       <a
         href={outraLingua}
+        hreflang={outraLinguaCodigo}
+        lang={outraLinguaCodigo}
         class="text-sm text-ink-faint transition-colors hover:text-signal"
         aria-label={t.nav.otherLangAria}
       >
@@ -49,6 +53,8 @@ const outraLingua = locale === "pt" ? "/en/" : "/";
     <div class="flex items-center gap-4 md:hidden">
       <a
         href={outraLingua}
+        hreflang={outraLinguaCodigo}
+        lang={outraLinguaCodigo}
         class="text-sm text-ink-faint"
         aria-label={t.nav.otherLangAria}
       >

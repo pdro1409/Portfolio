@@ -1,0 +1,30 @@
+Papéis de parede originais do Windows XP (Microsoft), na política do site de usar os
+assets originais do XP. Reotimizados com sharp (JPEG q82 mozjpeg, largura máx. 1920px,
+sem metadados); miniaturas em thumbs/ com 160px de largura.
+
+HD (1920x1200), item archive.org "Some Windows XP Wallpaper 4K":
+  https://archive.org/details/windows-xp_202607
+Originais 800x600 do XP, item archive.org "Windows XP Wallpapers (LQ)":
+  https://archive.org/details/wxpwallpapers_202604
+  (usados onde não há versão HD; o "Moon flower" do pacote HD é a foto sem edição,
+   não o papel de parede do XP, então ficou o original 800x600)
+
+bliss            /xp/bliss.jpg (já existia no projeto; só a miniatura foi gerada aqui)
+ascent           https://archive.org/download/windows-xp_202607/Windows%20XP.zip/Windows%20XP%2FAscent.jpg
+autumn           https://archive.org/download/windows-xp_202607/Windows%20XP.zip/Windows%20XP%2FAutumn.jpg
+azul             https://archive.org/download/windows-xp_202607/Windows%20XP.zip/Windows%20XP%2FAzul.jpg
+crystal          https://archive.org/download/wxpwallpapers_202604/Crystal.jpg
+follow           https://archive.org/download/windows-xp_202607/Windows%20XP.zip/Windows%20XP%2FFollow.jpg
+friend           https://archive.org/download/windows-xp_202607/Windows%20XP.zip/Windows%20XP%2FFriend.jpg
+home             https://archive.org/download/wxpwallpapers_202604/Home.jpg
+moon-flower      https://archive.org/download/wxpwallpapers_202604/Moon%20flower.jpg
+peace            https://archive.org/download/wxpwallpapers_202604/Peace.jpg
+power            https://archive.org/download/wxpwallpapers_202604/Power.jpg
+purple-flower    https://archive.org/download/wxpwallpapers_202604/Purple%20flower.jpg
+radiance         https://archive.org/download/windows-xp_202607/Windows%20XP.zip/Windows%20XP%2FRadiance.jpg
+red-moon-desert  https://archive.org/download/windows-xp_202607/Windows%20XP.zip/Windows%20XP%2FRed%20moon%20desert.jpg
+ripple           https://archive.org/download/wxpwallpapers_202604/Ripple.jpg
+stonehenge       https://archive.org/download/windows-xp_202607/Windows%20XP.zip/Windows%20XP%2FStonehenge%20%28Getty%20Images%20Rescan%29.jpg
+tulips           https://archive.org/download/windows-xp_202607/Windows%20XP.zip/Windows%20XP%2FTulips.jpg
+vortec-space     https://archive.org/download/windows-xp_202607/Windows%20XP.zip/Windows%20XP%2FVortec%20space.jpg
+wind             https://archive.org/download/windows-xp_202607/Windows%20XP.zip/Windows%20XP%2FWind.jpg

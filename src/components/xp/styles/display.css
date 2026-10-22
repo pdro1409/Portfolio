@@ -1,0 +1,277 @@
+/*
+ * Propriedades de vídeo, aba Área de trabalho. Aqui o vidro dá lugar ao bege
+ * #ece9d8 das caixas de diálogo do XP, porque é assim que todo mundo lembra
+ * dessa janela; os botões continuam os .xp-btn do resto do sistema.
+ */
+
+.disp {
+  --disp-face: #ece9d8;
+  --disp-page: #fcfcfe;
+  --disp-line: #919b9c;
+  --disp-field: #7f9db9;
+  --disp-select: #316ac5;
+  --disp-muted: #aca899;
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  min-height: 0;
+  padding: 8px 8px 10px;
+  background: var(--disp-face);
+  font-size: 12px;
+  color: #000;
+}
+
+/* ---------- Abas ---------- */
+
+.disp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1px;
+  padding-left: 2px;
+  margin-bottom: -1px;
+}
+
+.disp-tabs button {
+  position: relative;
+  padding: 3px 7px;
+  border: 1px solid var(--disp-line);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #fff, #ecebe6);
+  font: inherit;
+  color: inherit;
+}
+
+.disp-tabs button:disabled {
+  color: var(--disp-muted);
+  cursor: default;
+}
+
+/* A aba ativa sobe 2px e ganha a linha laranja no topo, como no tema Luna. */
+.disp-tabs button[aria-selected="true"] {
+  z-index: 1;
+  padding: 4px 9px 5px;
+  margin-bottom: 0;
+  background: var(--disp-page);
+  box-shadow: inset 0 2px 0 #ffc83c, inset 0 3px 0 #e68b2c;
+  cursor: default;
+}
+
+.disp-tabs button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+.disp-panel {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 6px;
+  min-height: 0;
+  padding: 12px 12px 14px;
+  border: 1px solid var(--disp-line);
+  background: linear-gradient(180deg, var(--disp-page), #f4f3ee);
+  box-shadow: 1px 1px 0 #d0d0bf;
+}
+
+/* ---------- Monitor desenhado ---------- */
+
+.disp-monitor {
+  display: grid;
+  justify-items: center;
+  margin: 2px auto 6px;
+}
+
+.disp-bezel {
+  position: relative;
+  padding: 10px 12px 18px;
+  border: 1px solid #8a8a83;
+  border-radius: 7px 7px 5px 5px;
+  background: linear-gradient(180deg, #f6f6f3 0%, #dcdcd4 55%, #c9c9c0 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Luz de ligado, verde, no canto do gabinete. */
+.disp-bezel::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c8ffb0, #2fa31a);
+  box-shadow: 0 0 3px rgba(60, 200, 40, 0.8);
+}
+
+.disp-screen {
+  width: 152px;
+  height: 112px;
+  border: 1px solid #4b4b46;
+  border-color: #6d6d66 #f8f8f5 #f8f8f5 #6d6d66;
+  box-shadow: inset 0 0 0 1px #2b2b28;
+}
+
+.disp-neck {
+  width: 42px;
+  height: 9px;
+  background: linear-gradient(90deg, #b9b9b0, #e1e1da 45%, #b4b4ab);
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+
+.disp-base {
+  width: 110px;
+  height: 8px;
+  border: 1px solid #8a8a83;
+  border-radius: 4px 4px 3px 3px;
+  background: linear-gradient(180deg, #ecece6, #c4c4bb);
+}
+
+/* ---------- Lista de planos de fundo ---------- */
+
+.disp-label {
+  padding-left: 1px;
+}
+
+.disp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  gap: 10px;
+  min-height: 0;
+}
+
+.disp-list {
+  position: relative;
+  height: 128px;
+  overflow-y: auto;
+  border: 1px solid var(--disp-field);
+  background: #fff;
+  outline: none;
+  scrollbar-width: thin;
+}
+
+.disp-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.disp-option img,
+.disp-thumb-none {
+  flex: none;
+  width: 32px;
+  height: 24px;
+  border: 1px solid #a9a9a0;
+  object-fit: cover;
+}
+
+.disp-thumb-none {
+  background: repeating-linear-gradient(135deg, #fff 0 3px, #e4e4dc 3px 6px);
+}
+
+.disp-option span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sem foco a seleção fica cinza; com foco, azul com o retângulo pontilhado do XP. */
+.disp-option[aria-selected="true"] {
+  background: #d6d3c9;
+}
+
+.disp-list:focus .disp-option[aria-selected="true"] {
+  background: var(--disp-select);
+  color: #fff;
+}
+
+.disp-list:focus-visible .disp-option[aria-selected="true"] {
+  outline: 1px dotted #fff;
+  outline-offset: -1px;
+}
+
+/* ---------- Posição e cor ---------- */
+
+.disp-side {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.disp-field {
+  display: grid;
+  gap: 3px;
+}
+
+.disp-field select {
+  height: 22px;
+  padding: 0 2px;
+  border: 1px solid var(--disp-field);
+  border-radius: 0;
+  background: #fff;
+  font: inherit;
+  color: inherit;
+}
+
+.disp-field select:disabled {
+  color: var(--disp-muted);
+  background: var(--disp-face);
+}
+
+.disp-field input[type="color"] {
+  width: 56px;
+  height: 24px;
+  padding: 2px;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fff, #ecebe6);
+  cursor: pointer;
+}
+
+.disp-field select:focus-visible,
+.disp-field input[type="color"]:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: 1px;
+}
+
+/* ---------- OK / Cancelar / Aplicar ---------- */
+
+.disp-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 10px;
+}
+
+.disp-foot .xp-btn {
+  min-width: 75px;
+  padding: 3px 12px;
+  font-size: 12px;
+}
+
+/* Botão padrão do diálogo: o anel azul que diz "Enter faz isto". */
+.disp-foot .xp-btn[data-default="true"] {
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 2px rgba(80, 130, 230, 0.55), 0 1px 3px rgba(0, 30, 90, 0.2);
+}
+
+.disp-foot .xp-btn:disabled {
+  color: var(--disp-muted);
+  border-color: rgba(0, 50, 140, 0.2);
+  background: linear-gradient(180deg, #fbfbf9, #efeee9);
+  cursor: default;
+}
+
+/* Janela estreita (celular): posição e cor descem para baixo da lista. */
+@container (max-width: 340px) {
+  .disp-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .disp-side {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}

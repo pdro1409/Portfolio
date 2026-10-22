@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/react": "^4.3.0",
@@ -19,5 +20,8 @@
     "react-dom": "^19.1.1",
     "tailwindcss": "^4.1.11",
     "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.7"
   }
 }

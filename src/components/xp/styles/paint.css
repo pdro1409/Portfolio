@@ -1,0 +1,300 @@
+/*
+ * Paint do Windows XP. A moldura de vidro já vem do Window; aqui dentro é o
+ * Paint clássico: painéis bege (#ece9d8), bordas claras arredondadas, botões
+ * de 24px e a área cinza onde a folha branca fica.
+ */
+
+.paint {
+  --paint-face: #ece9d8;
+  --paint-shadow: #aca899;
+  --paint-dark: #808080;
+  --paint-light: #ffffff;
+  --paint-select: #316ac5;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  height: 100%;
+  min-height: 0;
+  background: var(--paint-face);
+  color: #000;
+  font: 11px/1.25 var(--font-ui, Tahoma, sans-serif);
+  user-select: none;
+  outline: none;
+}
+
+/* ---------- Menu ---------- */
+
+.paint-menubar {
+  display: flex;
+  padding: 1px 2px;
+  border-bottom: 1px solid var(--paint-light);
+  box-shadow: 0 1px 0 var(--paint-shadow);
+}
+
+.paint-menu {
+  position: relative;
+}
+
+.paint-menu-button {
+  padding: 2px 7px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: default;
+}
+
+.paint-menu-button:hover,
+.paint-menu-button[aria-expanded="true"],
+.paint-menu-button:focus-visible {
+  background: var(--paint-select);
+  color: #fff;
+  outline: none;
+}
+
+.paint-menu-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 180px;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--paint-shadow);
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.paint-menu-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 3px 18px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.paint-menu-item:hover:not(:disabled),
+.paint-menu-item:focus-visible {
+  background: var(--paint-select);
+  color: #fff;
+  outline: none;
+}
+
+.paint-menu-item:disabled {
+  color: var(--paint-shadow);
+}
+
+.paint-menu-item kbd {
+  font: inherit;
+}
+
+/* ---------- Caixa de ferramentas ---------- */
+
+.paint-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 0;
+}
+
+.paint-toolbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 3px;
+  border-right: 1px solid var(--paint-shadow);
+}
+
+.paint-tools {
+  display: grid;
+  grid-template-columns: repeat(2, 24px);
+  gap: 1px;
+}
+
+.paint-tool {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.paint-tool:hover {
+  border-color: var(--paint-shadow);
+  background: linear-gradient(180deg, #fff, var(--paint-face));
+}
+
+/* Ferramenta ativa: afundada, com o fundo pontilhado do XP. */
+.paint-tool[aria-pressed="true"] {
+  border-color: var(--paint-dark) var(--paint-light) var(--paint-light) var(--paint-dark);
+  background: repeating-conic-gradient(#fff 0 25%, var(--paint-face) 0 50%) 0 0 / 2px 2px;
+}
+
+.paint-tool:focus-visible,
+.paint-size:focus-visible,
+.paint-swatch:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+.paint-sizes {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  width: 46px;
+  min-height: 70px;
+  padding: 3px;
+  border: 1px solid;
+  border-color: var(--paint-dark) var(--paint-light) var(--paint-light) var(--paint-dark);
+  border-radius: 2px;
+}
+
+.paint-size {
+  display: grid;
+  place-items: center;
+  min-height: 13px;
+  padding: 1px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.paint-size[aria-pressed="true"] {
+  background: var(--paint-select);
+}
+
+.paint-size-preview {
+  display: block;
+  background: #000;
+}
+
+.paint-size[aria-pressed="true"] .paint-size-preview {
+  background: #fff;
+}
+
+/* ---------- Folha ---------- */
+
+.paint-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paint-dark);
+  box-shadow: inset 1px 1px 0 #404040;
+}
+
+.paint-sheet {
+  position: absolute;
+  inset: 4px;
+  overflow: hidden;
+  background: #fff;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.paint-canvas,
+.paint-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+.paint-overlay {
+  pointer-events: none;
+}
+
+/* ---------- Caixa de cores ---------- */
+
+.paint-colorbox {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  overflow: hidden;
+  border-top: 1px solid var(--paint-light);
+  box-shadow: 0 -1px 0 var(--paint-shadow);
+}
+
+.paint-well {
+  position: relative;
+  flex: none;
+  width: 31px;
+  height: 31px;
+  border: 1px solid;
+  border-color: var(--paint-dark) var(--paint-light) var(--paint-light) var(--paint-dark);
+  background: repeating-conic-gradient(#fff 0 25%, var(--paint-face) 0 50%) 0 0 / 2px 2px;
+}
+
+.paint-well-primary,
+.paint-well-secondary {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: 1px solid;
+  border-color: var(--paint-dark) var(--paint-light) var(--paint-light) var(--paint-dark);
+  box-shadow: 0 0 0 1px var(--paint-face);
+}
+
+.paint-well-primary {
+  top: 4px;
+  left: 4px;
+}
+
+.paint-well-secondary {
+  right: 4px;
+  bottom: 4px;
+}
+
+.paint-palette {
+  display: grid;
+  grid-template-columns: repeat(14, 15px);
+  grid-auto-rows: 15px;
+  gap: 1px;
+}
+
+.paint-swatch {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: 1px solid;
+  border-color: var(--paint-dark) var(--paint-light) var(--paint-light) var(--paint-dark);
+  cursor: pointer;
+}
+
+/* ---------- Barra de status ---------- */
+
+.paint-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: 2px;
+  padding: 2px;
+  border-top: 1px solid var(--paint-shadow);
+}
+
+.paint-status-text,
+.paint-status-coords {
+  min-height: 16px;
+  padding: 1px 4px;
+  border: 1px solid;
+  border-color: var(--paint-shadow) var(--paint-light) var(--paint-light) var(--paint-shadow);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.paint-status-coords {
+  font-variant-numeric: tabular-nums;
+}

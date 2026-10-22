@@ -1,0 +1,551 @@
+/*
+ * Conteúdo das janelas: Windows Explorer com o painel de tarefas, Bloco de
+ * notas, a janela de projeto e as Propriedades do sistema.
+ */
+
+/* ---------- Explorer ---------- */
+
+.explorer {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+}
+
+.explorer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(0, 40, 120, 0.12);
+  background: linear-gradient(180deg, rgba(245, 248, 255, 0.95), rgba(225, 234, 252, 0.9));
+  font-size: 12px;
+}
+
+.explorer-bar button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid rgba(0, 60, 160, 0.25);
+  border-radius: 13px;
+  background: linear-gradient(180deg, #ffffff, #e3ecfb);
+  font: inherit;
+  color: #10204a;
+  cursor: pointer;
+}
+
+.explorer-bar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.explorer-address {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid rgba(0, 60, 160, 0.25);
+  border-radius: 13px;
+  background: #fff;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.explorer-address img {
+  width: 16px;
+  height: 16px;
+}
+
+.explorer-main {
+  display: flex;
+  min-height: 0;
+}
+
+/* Painel azul de tarefas, agora em vidro claro. */
+.explorer-pane {
+  flex: none;
+  width: 196px;
+  overflow-y: auto;
+  padding: 12px 10px;
+  background: linear-gradient(180deg, rgba(120, 160, 240, 0.55), rgba(90, 130, 225, 0.45));
+}
+
+.pane-box {
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+.pane-box h3 {
+  margin: 0;
+  padding: 6px 10px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(200, 216, 250, 0.9));
+  font-size: 12px;
+  color: #10306e;
+}
+
+.pane-box ul {
+  margin: 0;
+  padding: 6px 10px 8px;
+  list-style: none;
+  font-size: 12px;
+}
+
+.pane-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #1a3e9a;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pane-link:hover,
+.pane-link:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.pane-link img {
+  width: 16px;
+  height: 16px;
+}
+
+.pane-link:disabled {
+  color: #7d8bb0;
+  text-decoration: none;
+  cursor: default;
+}
+
+.explorer-content {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+
+.explorer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 18px 12px;
+  padding: 18px 16px;
+}
+
+.explorer-grid .icon-label {
+  color: #10204a;
+}
+
+.explorer-empty {
+  margin: 0;
+  padding: 24px;
+  color: #445;
+}
+
+.explorer-status {
+  padding: 4px 12px;
+  border-top: 1px solid rgba(0, 40, 120, 0.12);
+  background: rgba(235, 241, 253, 0.9);
+  font-size: 11px;
+  color: #334;
+}
+
+/* Prévia do projeto: o Explorer mostrava miniaturas no modo "Miniaturas". */
+.icon-button[data-thumb="true"] {
+  width: 132px;
+}
+
+.icon-button[data-thumb="true"] img {
+  width: 116px;
+  height: 74px;
+  border: 4px solid #fff;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: top left;
+  box-shadow: 0 2px 8px rgba(0, 30, 90, 0.3);
+  filter: none;
+}
+
+/* ---------- Bloco de notas ---------- */
+
+.notepad {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+.notepad-menu {
+  display: flex;
+  gap: 14px;
+  padding: 4px 10px;
+  border-bottom: 1px solid rgba(0, 40, 120, 0.12);
+  background: rgba(240, 244, 252, 0.95);
+  font-size: 12px;
+  color: #333;
+}
+
+.notepad-text {
+  margin: 0;
+  padding: 14px 18px 24px;
+  overflow: auto;
+  font-family: "Lucida Console", Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  color: #111;
+  user-select: text;
+  cursor: text;
+}
+
+/* ---------- Janela de projeto ---------- */
+
+.proj {
+  container-type: inline-size;
+  padding: 18px 22px 26px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1a1d26;
+  user-select: text;
+  cursor: text;
+}
+
+.proj-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.proj-floppy {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 3px 5px rgba(0, 30, 90, 0.3));
+}
+
+.proj-head h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 24px;
+  line-height: 1.2;
+  color: #0b2a6b;
+}
+
+.proj-head p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #5a6278;
+}
+
+.proj-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.proj-badges li {
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.proj-badges li[data-kind="live"] {
+  background: #dff5d8;
+  color: #23711a;
+}
+
+.proj-badges li[data-kind="open"] {
+  background: #dfe9fd;
+  color: #1d4fa3;
+}
+
+.proj-badges li[data-kind="closed"] {
+  background: #eceef3;
+  color: #50586b;
+}
+
+.proj-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 18px;
+  border-radius: 10px;
+  box-shadow:
+    0 10px 26px rgba(0, 30, 90, 0.28),
+    0 0 0 1px rgba(0, 30, 90, 0.12);
+}
+
+/* Miniaturas das telas, embaixo da imagem grande. */
+.proj-shots {
+  margin: 0 0 18px;
+}
+
+.proj-shots .proj-shot {
+  margin-bottom: 10px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.proj-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proj-thumbs button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 11px;
+  color: #3b4357;
+  cursor: pointer;
+}
+
+.proj-thumbs img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(0, 30, 90, 0.15);
+}
+
+.proj-thumbs button:hover {
+  background: rgba(49, 106, 197, 0.08);
+}
+
+/* A tela que está na imagem grande fica marcada com o azul de seleção do XP. */
+.proj-thumbs button[aria-pressed="true"] {
+  border-color: rgba(49, 106, 197, 0.7);
+  background: rgba(49, 106, 197, 0.14);
+}
+
+.proj-thumbs button:focus-visible {
+  outline: 2px solid #316ac5;
+  outline-offset: 1px;
+}
+
+.proj-shots figcaption {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.proj-body {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 22px;
+  align-items: start;
+}
+
+@container (max-width: 560px) {
+  .proj-body {
+    grid-template-columns: 1fr;
+  }
+  .proj-badges {
+    display: none;
+  }
+}
+
+.proj-story p {
+  margin: 0 0 12px;
+}
+
+.proj-note {
+  font-size: 12px;
+  color: #5a6278;
+}
+
+.proj-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(36, 94, 219, 0.2);
+  background: linear-gradient(180deg, rgba(232, 240, 255, 0.95), rgba(244, 248, 255, 0.95));
+  font-size: 12px;
+}
+
+.proj-card h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #10306e;
+}
+
+.proj-card dl {
+  margin: 0;
+}
+
+.proj-card dt {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #33405e;
+}
+
+.proj-card dt:first-child {
+  margin-top: 0;
+}
+
+.proj-card dd {
+  margin: 4px 0 0;
+}
+
+.proj-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proj-stack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(36, 94, 219, 0.25);
+  background: #fff;
+  font-size: 11px;
+}
+
+.proj-stack img {
+  width: 13px;
+  height: 13px;
+}
+
+.proj-links {
+  display: grid;
+  gap: 6px;
+}
+
+.xp-btn {
+  display: inline-block;
+  min-width: 84px;
+  padding: 5px 16px;
+  border: 1px solid rgba(0, 50, 140, 0.45);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff, #dde7fa);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(0, 30, 90, 0.2);
+  font: inherit;
+  font-size: 13px;
+  color: #10204a;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.xp-btn[data-primary="true"] {
+  border-color: rgba(30, 110, 30, 0.6);
+  background: linear-gradient(180deg, #8ee07e, #3c9a2a);
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 50, 0, 0.5);
+}
+
+.xp-btn:focus-visible {
+  outline: 3px solid rgba(36, 94, 219, 0.5);
+  outline-offset: 1px;
+}
+
+/* ---------- Propriedades do sistema ---------- */
+
+.sysprops {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  font-size: 12px;
+}
+
+.sysprops-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 10px 0;
+  border-bottom: 1px solid rgba(0, 40, 120, 0.2);
+}
+
+.sysprops-tabs span {
+  padding: 4px 14px;
+  border: 1px solid rgba(0, 40, 120, 0.2);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: #fff;
+  box-shadow: inset 0 2px 0 var(--xp-orange);
+}
+
+.sysprops-body {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 18px;
+  padding: 20px 18px;
+}
+
+.sysprops-art {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 10px;
+}
+
+.sysprops-art img:first-child {
+  width: 96px;
+  height: 96px;
+}
+
+.sysprops-photo {
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  border: 3px solid #fff;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 30, 90, 0.3);
+}
+
+.sysprops dl {
+  margin: 0;
+}
+
+.sysprops dt {
+  margin-top: 12px;
+  color: #333;
+}
+
+.sysprops dt:first-child {
+  margin-top: 0;
+}
+
+.sysprops dd {
+  margin: 4px 0 0 18px;
+  line-height: 1.5;
+}
+
+.sysprops-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(0, 40, 120, 0.12);
+}

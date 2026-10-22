@@ -1,0 +1,289 @@
+/*
+ * Vista de fora: o PC na mesa com os disquetes dos projetos ao lado, o drive
+ * do gabinete que lê de verdade e o XP rodando pequeno dentro do monitor.
+ */
+
+/* ---------- Camada do XP ---------- */
+
+/* Na vista de dentro ela é a janela inteira, sem transform (texto nítido). */
+.xp-live {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+/* De fora o XP só se olha: o clique atravessa até a tela do PC, que aproxima. */
+.xp-live:not([data-camera="inside"]) {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* O vidro do monitor de fora já faz as bordas e os cantos do tubo. */
+.xp-live:not([data-camera="inside"]) .crt {
+  border-radius: 0;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.35);
+  animation: none;
+}
+
+.pc-stage[data-stage="live"] .pc-screen {
+  background: #000;
+}
+
+/* Área clicável da tela, por baixo do XP encolhido. */
+.pc-screen-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: zoom-in;
+}
+
+.pc-screen-hit:focus-visible {
+  outline: 4px solid #5aa7ff;
+  outline-offset: -8px;
+}
+
+/* ---------- Troca de vista ---------- */
+
+.view-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+  padding: 9px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  font: 500 13px/1 var(--font-ui, system-ui);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.3s ease, background-color 0.2s ease;
+}
+
+.view-toggle:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.view-toggle:focus-visible {
+  outline: 3px solid #5aa7ff;
+  outline-offset: 3px;
+}
+
+/* Some enquanto a câmera anda. */
+.view-toggle[data-visible="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tray-view {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.tray-view:hover img {
+  filter: brightness(1.25) drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+}
+
+.tray-view:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---------- Drive do gabinete ---------- */
+
+/* O enfeite de ejetar do desenho vira um botão de verdade. */
+.pc-floppy::after {
+  display: none;
+}
+
+.pc-floppy {
+  transition: box-shadow 0.2s ease;
+}
+
+.pc-floppy[data-target="true"] {
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -4px 0 var(--beige-edge),
+    0 0 0 5px rgba(90, 167, 255, 0.85),
+    0 0 40px 8px rgba(90, 167, 255, 0.55);
+}
+
+/* Disquete dentro: a borda escura do disco aparece na boca. */
+.pc-floppy:not([data-phase="empty"]):not([data-phase="ejecting"]) i {
+  background: linear-gradient(180deg, #55524b, #2a2824);
+}
+
+.pc-floppy-disk {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 2;
+  width: 150px;
+  height: 150px;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+
+.pc-floppy[data-phase="inserting"] .pc-floppy-disk {
+  animation: floppy-in 0.65s cubic-bezier(0.5, 0, 0.8, 0.6) forwards;
+}
+
+.pc-floppy[data-phase="ejecting"] .pc-floppy-disk {
+  animation: floppy-in 0.5s cubic-bezier(0.2, 0.4, 0.5, 1) reverse forwards;
+}
+
+/* De frente, o disco desce até a boca e achata como quem entra para dentro. */
+@keyframes floppy-in {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -90px) scale(1);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.92, 0.5);
+  }
+  100% {
+    opacity: 0.6;
+    transform: translate(-50%, 4px) scale(0.86, 0.02);
+  }
+}
+
+.pc-floppy-led {
+  position: absolute;
+  left: 20px;
+  bottom: 10px;
+  width: 16px;
+  height: 6px;
+  border-radius: 2px;
+  background: #4a3a1c;
+}
+
+.pc-floppy-led[data-busy="true"] {
+  background: #ffb02e;
+  box-shadow: 0 0 12px 2px rgba(255, 170, 40, 0.8);
+  animation: floppy-led 0.18s steps(2) infinite;
+}
+
+@keyframes floppy-led {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pc-floppy-eject {
+  position: absolute;
+  right: 18px;
+  bottom: 9px;
+  width: 26px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--beige-edge);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.pc-floppy-eject:not(:disabled):hover {
+  background: #9a927c;
+}
+
+.pc-floppy-eject:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pc-floppy-eject:disabled {
+  cursor: default;
+}
+
+.pc-floppy-eject:focus-visible {
+  outline: 3px solid #5aa7ff;
+  outline-offset: 4px;
+}
+
+/* ---------- Disquetes na mesa ---------- */
+
+/*
+ * Deitados na mesa, à direita do gabinete: a perspectiva achata cada um
+ * sobre o tampo. O botão só anda com o arraste; quem deita e levanta é a
+ * imagem, para o levantar ter transição sem atrasar o arraste.
+ */
+.desk-floppies {
+  position: absolute;
+  left: 1040px;
+  bottom: -6px;
+  width: 300px;
+  height: 160px;
+}
+
+.desk-floppy {
+  position: absolute;
+  bottom: 0;
+  width: 140px;
+  height: 146px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  perspective: 700px;
+  perspective-origin: 50% -40%;
+}
+
+.desk-floppy img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  transform: rotateX(68deg) rotateZ(var(--turn, 0deg));
+  filter: drop-shadow(0 6px 3px rgba(0, 0, 0, 0.55));
+  transition:
+    transform 0.32s cubic-bezier(0.3, 1.25, 0.5, 1),
+    filter 0.32s ease;
+}
+
+/* Passar o mouse: o disquete descola um pouco do tampo. */
+.desk-floppy:hover img,
+.desk-floppy:focus-visible img {
+  transform: rotateX(58deg) rotateZ(var(--turn, 0deg)) translateZ(14px);
+}
+
+/* Na mão: de pé, de frente, com a sombra longe. */
+.desk-floppy[data-dragging="true"] {
+  z-index: 10 !important;
+  cursor: grabbing;
+}
+
+.desk-floppy[data-dragging="true"] img {
+  transform: rotateX(0deg) rotateZ(0deg) translateY(-30px) scale(1.06);
+  filter: drop-shadow(0 34px 22px rgba(0, 0, 0, 0.45));
+}
+
+.desk-floppy:focus-visible {
+  outline: none;
+}
+
+.desk-floppy:focus-visible img {
+  outline: 4px solid #5aa7ff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-floppy img,
+  .view-toggle {
+    transition: none;
+  }
+  .pc-floppy-disk {
+    animation: none !important;
+  }
+}

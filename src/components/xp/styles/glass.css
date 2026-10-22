@@ -1,0 +1,735 @@
+/*
+ * O XP refeito em vidro líquido. Toda superfície do sistema é vidro: desfoca
+ * e satura o que está atrás, tem borda clara, brilho especular por dentro e
+ * recebe as cores do XP como tinta (--tint) em vez de tinta sólida.
+ */
+
+.glass {
+  --tint: rgba(255, 255, 255, 0.1);
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0.14) 100%),
+    linear-gradient(var(--tint), var(--tint));
+  backdrop-filter: blur(22px) saturate(1.8);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.18),
+    inset 0 0 24px rgba(255, 255, 255, 0.1),
+    0 12px 32px rgba(0, 25, 80, 0.3);
+}
+
+/* Reflexo de luz no topo do vidro. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 70% at 25% -20%, rgba(255, 255, 255, 0.45), transparent 55%);
+  pointer-events: none;
+}
+
+/* ---------- Mesa ---------- */
+
+.desk {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #3a77d0 url("/xp/bliss.jpg") center / cover no-repeat;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: #000;
+  user-select: none;
+  cursor: default;
+  animation: fade-in 0.5s ease;
+}
+
+/* ---------- Barra de tarefas ---------- */
+
+.taskbar {
+  --tint: rgba(30, 90, 220, 0.38);
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 8000;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  border-radius: 22px;
+}
+
+.start-btn {
+  --tint: rgba(60, 175, 55, 0.62);
+  flex: none;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px 0 10px;
+  border-radius: 19px;
+  font-family: var(--font-start);
+  font-size: 19px;
+  font-style: italic;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0, 50, 0, 0.6);
+  cursor: pointer;
+}
+
+.start-btn img {
+  width: 24px;
+  height: 24px;
+}
+
+.start-btn[aria-expanded="true"] {
+  --tint: rgba(35, 130, 35, 0.75);
+}
+
+.start-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.tasks {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+}
+
+.task-btn {
+  --tint: rgba(255, 255, 255, 0.06);
+  flex: 0 1 190px;
+  min-width: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 12px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 40, 0.6);
+  cursor: pointer;
+}
+
+.task-btn span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.task-btn img {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.task-btn[data-active="true"] {
+  --tint: rgba(10, 40, 140, 0.45);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 40, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.task-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.tray {
+  --tint: rgba(20, 130, 230, 0.35);
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 12px;
+  text-shadow: 0 1px 2px rgba(0, 0, 40, 0.6);
+}
+
+.tray img {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Menu Iniciar ---------- */
+
+.start-menu {
+  --tint: rgba(255, 255, 255, 0.18);
+  position: absolute;
+  left: 10px;
+  bottom: 70px;
+  z-index: 8500;
+  width: min(440px, calc(100vw - 20px));
+  overflow: hidden;
+  border-radius: 22px;
+  animation: start-in 0.18s ease-out;
+  transform-origin: bottom left;
+}
+
+@keyframes start-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.start-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, rgba(36, 94, 219, 0.7), rgba(20, 70, 190, 0.55));
+  box-shadow: inset 0 -2px 0 rgba(243, 154, 43, 0.8);
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: bold;
+  text-shadow: 0 1px 3px rgba(0, 0, 40, 0.6);
+}
+
+.start-head img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  object-fit: cover;
+}
+
+.start-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.start-col {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 8px;
+}
+
+.start-col + .start-col {
+  background: rgba(40, 110, 230, 0.2);
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.start-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: #10204a;
+  text-align: left;
+  cursor: pointer;
+}
+
+.start-col + .start-col .start-item {
+  font-weight: bold;
+  color: #0b2a6b;
+}
+
+.start-item img {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.start-col + .start-col .start-item img {
+  width: 22px;
+  height: 22px;
+}
+
+.start-item:hover,
+.start-item:focus-visible {
+  background: rgba(36, 94, 219, 0.85);
+  color: #fff;
+  outline: none;
+}
+
+.start-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+}
+
+.start-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, rgba(20, 70, 190, 0.5), rgba(36, 94, 219, 0.65));
+}
+
+.start-foot .start-item {
+  color: #fff;
+  font-weight: normal;
+}
+
+.start-foot .start-item img {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Janelas ---------- */
+
+.win {
+  --tint: rgba(36, 94, 219, 0.32);
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 0 6px 6px;
+  border-radius: 18px;
+  transition:
+    transform 0.32s cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 0.32s ease-in;
+  animation: win-in 0.2s ease-out;
+}
+
+.win[data-active="false"] {
+  --tint: rgba(120, 150, 210, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 6px 18px rgba(0, 25, 80, 0.2);
+}
+
+/* Minimizada continua montada (o jogo e o desenho seguem vivos), só some da tela. */
+.win[hidden] {
+  display: none;
+}
+
+.win[data-leaving="true"] {
+  transform: scale(0.08);
+  opacity: 0;
+}
+
+@keyframes win-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.win-titlebar {
+  flex: none;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px 0 8px;
+  touch-action: none;
+}
+
+.win-titlebar > img {
+  width: 18px;
+  height: 18px;
+}
+
+.win-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 20, 80, 0.7);
+}
+
+.win[data-active="false"] .win-title {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.caption {
+  display: flex;
+  gap: 4px;
+}
+
+.caption button {
+  position: relative;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.12));
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(0, 0, 40, 0.5);
+  cursor: pointer;
+}
+
+.caption button[data-kind="close"] {
+  background: linear-gradient(180deg, rgba(255, 140, 110, 0.9), rgba(214, 60, 30, 0.85));
+}
+
+.caption button:hover {
+  filter: brightness(1.15);
+}
+
+.caption button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.win-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(0, 40, 120, 0.15);
+  scrollbar-color: rgba(36, 94, 219, 0.55) transparent;
+}
+
+.win-grow {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+/* ---------- Balão de notificação ---------- */
+
+.balloon {
+  --tint: rgba(255, 252, 225, 0.55);
+  position: absolute;
+  right: 18px;
+  bottom: 74px;
+  z-index: 9000;
+  display: flex;
+  gap: 10px;
+  width: min(320px, calc(100vw - 36px));
+  padding: 12px 14px;
+  border-radius: 16px;
+  color: #10204a;
+  animation: fade-in 0.25s ease;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  right: 46px;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  transform: rotate(45deg);
+  background: rgba(255, 252, 235, 0.7);
+  border-right: 1px solid rgba(255, 255, 255, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.balloon img {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+.balloon strong {
+  display: block;
+  font-size: 13px;
+}
+
+.balloon p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk,
+  .win,
+  .start-menu,
+  .balloon {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---------- Drive de disquete externo ---------- */
+
+.xdrive {
+  position: absolute;
+  right: 26px;
+  bottom: 92px;
+  width: 230px;
+}
+
+/* Abertura: o que desce além da borda de baixo some dentro do drive. */
+.xdrive-mouth {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  width: 80px;
+  height: 76px;
+  overflow: hidden;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.xdrive-disk {
+  position: absolute;
+  left: 8px;
+  bottom: 0;
+  width: 64px;
+  height: 64px;
+  transform: translateY(110%);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.xdrive[data-phase="inserting"] .xdrive-disk {
+  animation: disk-in 0.65s cubic-bezier(0.55, 0, 0.6, 1) forwards;
+}
+
+.xdrive[data-phase="ejecting"] .xdrive-disk {
+  animation: disk-out 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes disk-in {
+  from {
+    transform: translateY(-14px);
+  }
+  30% {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes disk-out {
+  from {
+    transform: translateY(110%);
+  }
+  70% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+
+.xdrive-body {
+  position: relative;
+  height: 64px;
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, #6b717b 0%, #4a4f57 18%, #33373d 60%, #26292e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    0 10px 22px rgba(0, 20, 60, 0.45);
+  transition: box-shadow 0.15s ease;
+}
+
+.xdrive[data-target="true"] .xdrive-body {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 26px rgba(120, 200, 255, 0.95);
+}
+
+.xdrive-slot {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 84px;
+  height: 7px;
+  border-radius: 4px;
+  background: #0b0c0e;
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateX(-50%);
+}
+
+.xdrive-face {
+  position: absolute;
+  inset: 24px 10px 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.xdrive-led {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3a3f45;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+.xdrive[data-phase="inserted"] .xdrive-led {
+  background: #2fb85a;
+}
+
+.xdrive-led[data-busy="true"] {
+  background: #39ff6a;
+  box-shadow: 0 0 10px 2px #12d84a;
+  animation: led-blink 0.18s steps(2) infinite;
+}
+
+@keyframes led-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.xdrive-label {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: #e9eef6;
+  cursor: default;
+}
+
+.xdrive-label strong,
+.xdrive-label span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.xdrive-label strong {
+  font-size: 11px;
+}
+
+.xdrive-label span {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.xdrive-label:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.xdrive-eject {
+  flex: none;
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #7b818b, #4b5058);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.xdrive-eject:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.xdrive-eject:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xdrive-disk,
+  .xdrive-led[data-busy="true"] {
+    animation: none;
+  }
+}
+
+/* ---------- Menu do botão direito ---------- */
+
+.ctx-menu {
+  --tint: rgba(255, 255, 255, 0.55);
+  position: fixed;
+  z-index: 9600;
+  min-width: 200px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #10204a;
+  animation: fade-in 0.12s ease-out;
+}
+
+.ctx-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px 22px 4px 4px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.ctx-item[data-default="true"] {
+  font-weight: bold;
+}
+
+.ctx-item:not(:disabled):hover,
+.ctx-item:not(:disabled):focus-visible {
+  background: rgba(36, 94, 219, 0.88);
+  color: #fff;
+  outline: none;
+}
+
+.ctx-item:disabled {
+  color: rgba(16, 32, 74, 0.38);
+}
+
+.ctx-check {
+  width: 16px;
+  flex: none;
+  text-align: center;
+}
+
+.ctx-arrow {
+  margin-left: auto;
+  padding-left: 18px;
+}
+
+.ctx-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: linear-gradient(90deg, transparent, rgba(16, 32, 74, 0.25), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctx-menu {
+    animation: none;
+  }
+}

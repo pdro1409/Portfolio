@@ -1,0 +1,151 @@
+/*
+ * Campo minado no visual do XP clássico: cinza #c0c0c0 com relevo de 3D
+ * (claro em cima e à esquerda, escuro embaixo e à direita) e mostradores
+ * de LED vermelho no preto. Tudo prefixado com ms- para não vazar.
+ */
+
+.ms {
+  --ms-face: #c0c0c0;
+  --ms-light: #ffffff;
+  --ms-shadow: #808080;
+  --ms-size: 24px;
+  --ms-emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: max-content;
+  margin: 8px auto;
+  padding: 6px;
+  border: 3px solid;
+  border-color: var(--ms-light) var(--ms-shadow) var(--ms-shadow) var(--ms-light);
+  background: var(--ms-face);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- Painel de cima: contador, carinha e tempo ---------- */
+
+.ms-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 5px;
+  border: 2px solid;
+  border-color: var(--ms-shadow) var(--ms-light) var(--ms-light) var(--ms-shadow);
+}
+
+.ms-led {
+  min-width: 3ch;
+  padding: 1px 3px;
+  border: 1px solid;
+  border-color: var(--ms-shadow) var(--ms-light) var(--ms-light) var(--ms-shadow);
+  background: #000;
+  color: #ff1a1a;
+  font: bold 22px/1 "Courier New", Courier, monospace;
+  letter-spacing: 1px;
+  text-align: right;
+  text-shadow: 0 0 4px rgba(255, 0, 0, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-face {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid;
+  border-color: var(--ms-light) var(--ms-shadow) var(--ms-shadow) var(--ms-light);
+  background: var(--ms-face);
+  font: 17px/1 var(--ms-emoji);
+  cursor: pointer;
+}
+
+/* Apertado: o relevo inverte e o rosto desce um pixel, como no original. */
+.ms-face:active {
+  border-color: var(--ms-shadow) var(--ms-light) var(--ms-light) var(--ms-shadow);
+}
+
+.ms-face:active span {
+  transform: translate(1px, 1px);
+}
+
+/* ---------- Campo ---------- */
+
+.ms-grid {
+  display: grid;
+  border: 3px solid;
+  border-color: var(--ms-shadow) var(--ms-light) var(--ms-light) var(--ms-shadow);
+}
+
+.ms-cell {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--ms-size);
+  height: var(--ms-size);
+  padding: 0;
+  border: 3px solid;
+  border-color: var(--ms-light) var(--ms-shadow) var(--ms-shadow) var(--ms-light);
+  background: var(--ms-face);
+  font: bold 15px/1 Tahoma, Verdana, var(--ms-emoji);
+  color: #000;
+  cursor: default;
+}
+
+.ms-cell:not(.is-open):active {
+  border-width: 1px 0 0 1px;
+  border-color: var(--ms-shadow);
+}
+
+/* Aberta: some o relevo e fica só a linha fina da grade. */
+.ms-cell.is-open {
+  border-width: 1px 0 0 1px;
+  border-color: var(--ms-shadow);
+}
+
+.ms-cell.is-exploded {
+  background: #ff0000;
+}
+
+.ms-cell:focus-visible,
+.ms-face:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+.ms-cell.is-open:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Cores dos números iguais às do Campo minado do Windows. */
+.ms-n1 { color: #0000ff; }
+.ms-n2 { color: #008000; }
+.ms-n3 { color: #ff0000; }
+.ms-n4 { color: #000080; }
+.ms-n5 { color: #800000; }
+.ms-n6 { color: #008080; }
+.ms-n7 { color: #000000; }
+.ms-n8 { color: #808080; }
+
+/* ---------- Mensagem de fim de jogo ---------- */
+
+.ms-status {
+  margin: 0;
+  min-height: 1em;
+  max-width: calc(var(--ms-size) * 9);
+  font: 11px/1.3 Tahoma, Verdana, sans-serif;
+  color: #000;
+  text-align: center;
+}
+
+.ms-status:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-face:active span {
+    transform: none;
+  }
+}

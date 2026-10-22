@@ -1,0 +1,100 @@
+---
+import { getContent, PROFILE, type Locale } from "../data/content";
+import { getPageMeta } from "./seo/pageMeta";
+import { getLastModified } from "./seo/lastModified";
+import {
+  absoluteUrl,
+  DEFAULT_LOCALE,
+  HREFLANG,
+  LOCALES,
+  OG_IMAGE,
+  OG_LOCALE,
+  PAGE_PATHS,
+  type PageKind,
+} from "./seo/routes";
+import { buildStructuredData, serializeJsonLd } from "./seo/structuredData";
+
+interface Props {
+  locale: Locale;
+  /** Qual página é: o portfólio em texto (padrão) ou o desktop interativo. */
+  kind?: PageKind;
+}
+
+const { locale, kind = "home" } = Astro.props;
+const site = Astro.site ?? PROFILE.domain;
+const content = getContent(locale);
+const meta = getPageMeta(locale, kind);
+const paths = PAGE_PATHS[kind];
+
+// Canonical vem da tabela de rotas, sempre com barra no fim, e não da URL
+// da requisição: assim /en e /en/ nunca viram duas páginas para o Google.
+const canonical = absoluteUrl(paths[locale], site);
+const ogImage = absoluteUrl(OG_IMAGE.path, site);
+const isHome = kind === "home";
+const [firstName, ...lastNames] = PROFILE.name.split(" ");
+
+const alternates = [
+  ...LOCALES.map((alt) => ({ hreflang: HREFLANG[alt], href: absoluteUrl(paths[alt], site) })),
+  { hreflang: "x-default", href: absoluteUrl(paths[DEFAULT_LOCALE], site) },
+];
+const otherLocales = LOCALES.filter((alt) => alt !== locale);
+
+const structuredData = buildStructuredData({
+  content,
+  locale,
+  kind,
+  site,
+  title: meta.title,
+  description: meta.description,
+  dateModified: getLastModified(),
+});
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{meta.title}</title>
+<meta name="description" content={meta.description} />
+<link rel="canonical" href={canonical} />
+<meta
+  name="robots"
+  content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+/>
+<meta name="author" content={PROFILE.name} />
+<meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content="#edede7" />
+
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+{alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+<link rel="me" href={PROFILE.linkedin} />
+<link rel="me" href={PROFILE.github} />
+
+<meta property="og:type" content={isHome ? "profile" : "website"} />
+<meta property="og:site_name" content={PROFILE.name} />
+<meta property="og:title" content={meta.title} />
+<meta property="og:description" content={meta.description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={OG_LOCALE[locale]} />
+{otherLocales.map((alt) => <meta property="og:locale:alternate" content={OG_LOCALE[alt]} />)}
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:secure_url" content={ogImage} />
+<meta property="og:image:type" content={OG_IMAGE.type} />
+<meta property="og:image:width" content={String(OG_IMAGE.width)} />
+<meta property="og:image:height" content={String(OG_IMAGE.height)} />
+<meta property="og:image:alt" content={meta.ogAlt} />
+{
+  isHome && (
+    <>
+      <meta property="profile:first_name" content={firstName} />
+      <meta property="profile:last_name" content={lastNames.join(" ")} />
+    </>
+  )
+}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={meta.title} />
+<meta name="twitter:description" content={meta.description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={meta.ogAlt} />
+
+<script type="application/ld+json" set:html={serializeJsonLd(structuredData)} />

@@ -1,0 +1,473 @@
+/*
+ * Apps "sociais": Internet Explorer com o perfil estilo 2006, Outlook
+ * Express, MSN Messenger e Windows Media Player.
+ */
+
+/* ---------- Internet Explorer ---------- */
+
+.ie {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  height: 100%;
+  font-size: 12px;
+}
+
+.ie-toolbar,
+.ie-address {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(0, 40, 120, 0.12);
+  background: linear-gradient(180deg, #f6f8fd, #e4ebf8);
+  color: #233;
+}
+
+.ie-address output {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 3px 8px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ie-go {
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #8ee07e, #3c9a2a);
+  color: #fff;
+  font-weight: bold;
+}
+
+.ie-page {
+  overflow: auto;
+  padding: 0 0 18px;
+  background: #d4dded;
+  color: #1a1a1a;
+  user-select: text;
+}
+
+.ie-status {
+  margin: 0;
+  padding: 3px 10px;
+  border-top: 1px solid rgba(0, 40, 120, 0.12);
+  background: #eef2fa;
+  font-size: 11px;
+}
+
+.ork-top {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 16px;
+  background: #fff;
+  border-bottom: 3px solid #e8eefa;
+  color: #3b5998;
+}
+
+.ork-logo {
+  font-family: var(--font-title);
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: -0.03em;
+  color: #e3007e;
+}
+
+.ork-grid {
+  display: grid;
+  grid-template-columns: 170px 1fr 190px;
+  gap: 12px;
+  padding: 12px;
+  align-items: start;
+}
+
+.ork-card {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.ork-card h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #3b5998;
+  text-transform: lowercase;
+}
+
+.ork-me {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+.ork-me img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.ork-me strong {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #3b5998;
+}
+
+.ork-main {
+  display: grid;
+  gap: 12px;
+}
+
+.ork-main p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.ork-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 8px;
+  border-radius: 4px;
+  background: #e8eefa;
+}
+
+.ork-facts dt {
+  color: #6b7a99;
+}
+
+.ork-facts dd {
+  margin: 0;
+}
+
+.ork-projects,
+.ork-testimonials,
+.ork-communities ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ork-projects li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #e8eefa;
+}
+
+.ork-projects img {
+  width: 40px;
+  height: 40px;
+}
+
+.ork-projects span {
+  flex: 1;
+  display: grid;
+}
+
+.ork-projects small {
+  color: #6b7a99;
+}
+
+.ork-projects button {
+  padding: 3px 12px;
+  border: 1px solid #7f9db9;
+  border-radius: 10px;
+  background: #e8eefa;
+  font: inherit;
+  color: #3b5998;
+  cursor: pointer;
+}
+
+.ork-testimonials li {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fff4f9;
+  border-left: 3px solid #e3007e;
+  line-height: 1.45;
+}
+
+.ork-testimonials strong {
+  color: #e3007e;
+}
+
+.ork-communities li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.ork-communities img {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Outlook Express ---------- */
+
+.ol {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  height: 100%;
+  font-size: 12px;
+}
+
+.ol-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(0, 40, 120, 0.12);
+  background: linear-gradient(180deg, #f6f8fd, #e4ebf8);
+}
+
+.ol-hint {
+  color: #5a6278;
+}
+
+.ol-row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(0, 40, 120, 0.08);
+}
+
+.ol-row input {
+  padding: 3px 6px;
+  border: 1px solid #7f9db9;
+  font: inherit;
+}
+
+.ol-body {
+  margin: 8px;
+  padding: 10px;
+  border: 1px solid #7f9db9;
+  resize: none;
+  font-family: Arial, var(--font-ui);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- MSN Messenger ---------- */
+
+.msn {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  font-size: 12px;
+  background: linear-gradient(180deg, #eaf2ff, #ffffff 40%);
+}
+
+.msn[data-shaking="true"] {
+  animation: msn-nudge 0.12s linear 5;
+}
+
+@keyframes msn-nudge {
+  25% {
+    transform: translate(-6px, 2px);
+  }
+  75% {
+    transform: translate(6px, -2px);
+  }
+}
+
+.msn-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #c7d6f0;
+}
+
+.msn-me img {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  border: 2px solid #3ca33c;
+  object-fit: cover;
+}
+
+.msn-me strong {
+  display: block;
+  font-size: 13px;
+}
+
+.msn-me strong span {
+  font-weight: normal;
+  color: #3ca33c;
+}
+
+.msn-me small {
+  color: #5a6278;
+  font-style: italic;
+}
+
+.msn-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: 0;
+}
+
+.msn-list {
+  overflow-y: auto;
+  padding: 8px;
+  border-right: 1px solid #c7d6f0;
+}
+
+.msn-list h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #1d4fa3;
+}
+
+.msn-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.msn-contact[aria-current="true"],
+.msn-contact:hover {
+  background: rgba(36, 94, 219, 0.12);
+}
+
+.msn-contact small {
+  display: block;
+  color: #5a6278;
+}
+
+.msn-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3ca33c;
+  box-shadow: 0 0 6px rgba(60, 163, 60, 0.7);
+}
+
+.msn-chat {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 0;
+  padding: 10px 12px;
+}
+
+.msn-chat-head {
+  margin: 0 0 8px;
+  color: #5a6278;
+}
+
+.msn-log {
+  margin: 0;
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid #c7d6f0;
+  border-radius: 8px;
+  background: #fff;
+  list-style: none;
+  line-height: 1.5;
+}
+
+.msn-log li + li {
+  margin-top: 8px;
+}
+
+.msn-log b {
+  color: #1d4fa3;
+}
+
+.msn-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ---------- Windows Media Player ---------- */
+
+.wmp {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  background: linear-gradient(180deg, #1c3f8c, #0b1f4d);
+  color: #dce6ff;
+}
+
+.wmp-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px 0;
+}
+
+.wmp-tabs span {
+  padding: 4px 12px;
+  border-radius: 8px 8px 0 0;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.wmp-tabs span[data-active="true"] {
+  background: #000;
+  color: #fff;
+}
+
+.wmp-screen {
+  margin: 0 8px 8px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+}
+
+.wmp-screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.wmp-empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+}
+
+.wmp-empty img {
+  width: 64px;
+  height: 64px;
+  opacity: 0.9;
+}
+
+.wmp-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.wmp-empty small {
+  color: #9fb3e6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msn[data-shaking="true"] {
+    animation: none;
+  }
+}

@@ -1,0 +1,11 @@
+---
+import DesktopLayout from "../layouts/DesktopLayout.astro";
+import XP from "../components/xp/XP";
+import { getContent } from "../data/content";
+
+const locale = "pt" as const;
+---
+
+<DesktopLayout locale={locale}>
+  <XP client:only="react" locale={locale} content={getContent(locale)} />
+</DesktopLayout>

@@ -3,6 +3,8 @@ export type Locale = "pt" | "en";
 export type Project = {
   slug: string;
   title: string;
+  /** Nome curto, para rótulos apertados como a etiqueta do disquete. */
+  shortTitle?: string;
   /** Onde e quando: "Grupo Máquina de Vendas, 2026" */
   context: string;
   story: string[];
@@ -13,6 +15,8 @@ export type Project = {
   live?: string;
   repo?: string;
   closedSource?: string;
+  /** Telas extras embaixo da principal; note diz de onde elas vêm. */
+  gallery?: { note: string; shots: { src: string; alt: string; caption: string }[] };
 };
 
 /** Uma tecnologia da vitrine. `icon` é o slug em /assets/icons/<slug>.svg. */
@@ -102,10 +106,10 @@ const SECONDARY_STACK: Tech[] = [
 export const content: Record<Locale, Content> = {
   pt: {
     meta: {
-      title: "Pedro Augusto — desenvolvedor full stack",
+      title: "Pedro Augusto — desenvolvedor full stack em Goiânia",
       description:
-        "Desenvolvedor full stack em Goiânia. Arquitetei e escrevi o CRM com IA que mais de 200 clientes usam para vender. React, Next.js, Node e PostgreSQL.",
-      ogAlt: "Pedro Augusto, desenvolvedor full stack",
+        "Desenvolvedor full stack em Goiânia. Arquiteto e escrevo o CRM com IA usado por mais de 200 clientes. React, Next.js, Node.js, TypeScript e PostgreSQL.",
+      ogAlt: "Pedro Augusto, desenvolvedor full stack em Goiânia",
     },
     nav: {
       work: "Trabalhos",
@@ -136,12 +140,37 @@ export const content: Record<Locale, Content> = {
           title: "CRM MaquinIA",
           context: "Grupo Máquina de Vendas, 2026",
           story: [
-            "A operação vivia em planilhas, uma por corretor, sem rastro do lead. Assumi o sistema que substituiu isso e fiz as duas pontas: API em Node com Express, autenticação por JWT e controle de acesso por papel aplicado no próprio PostgreSQL, consultas tipadas com Kysely, importador de carteiras em fases e a camada de IA que conduz o atendimento.",
-            "Mais de 200 clientes usam todo dia. Cobri o caminho crítico com Playwright, testes de integração da API e testes no banco — aqui um erro de permissão vaza dado de um cliente para outro.",
+            "A operação vivia em planilhas, uma por corretor, sem rastro do lead. Sou o arquiteto e principal desenvolvedor do sistema que tomou esse lugar, do banco à interface: PostgreSQL no Supabase com permissão por linha (RLS) em cada tabela, API em Node e Express com consultas tipadas no Kysely, quase cem edge functions e filas e cache em Redis no servidor.",
+            "O atendimento acontece no WhatsApp. Integrei a Evolution API e a API oficial da Meta, com conversas em tempo real, modelos de mensagem e disparos agendados, e a IA que responde, qualifica o lead e marca a visita, com o provedor do modelo trocável. Os imóveis saem publicados nos portais: ZAP, VivaReal, ImovelWeb e Chaves na Mão.",
+            "Fiz também o app do corretor, em React Native com Expo, sobre o mesmo backend: conversas, agenda, contatos e cadastro de imóvel por voz, conversando com a IA.",
+            "Mais de 200 clientes usam todo dia, e aqui um erro de permissão vaza dado de um cliente para outro. Por isso são mais de 700 arquivos de teste: Vitest na interface, testes das edge functions em Deno, testes das regras de RLS direto no banco e Playwright nos fluxos críticos, além de teste de carga com k6 para 700 usuários simultâneos. A CI roda lint, tipos, testes e build a cada mudança.",
           ],
-          stack: ["TypeScript", "Node.js", "Express", "JWT", "RBAC", "PostgreSQL", "React", "Playwright"],
+          stack: [
+            "TypeScript",
+            "React",
+            "Node.js",
+            "Express",
+            "Supabase",
+            "PostgreSQL (RLS)",
+            "Redis",
+            "Deno",
+            "React Native (Expo)",
+            "WhatsApp API",
+            "Vitest",
+            "Playwright",
+            "k6",
+          ],
           image: "/assets/projects/crm-maquinia.png",
           imageAlt: "Tela do CRM MaquinIA",
+          gallery: {
+            note: "Telas do protótipo do redesign",
+            shots: [
+              { src: "/assets/projects/crm-maquinia/imoveis.webp", alt: "Carteira de imóveis em cards, com filtros e indicadores", caption: "Carteira de imóveis" },
+              { src: "/assets/projects/crm-maquinia/imovel-detalhe.webp", alt: "Ficha de um apartamento com galeria, valores e proprietário", caption: "Ficha do imóvel" },
+              { src: "/assets/projects/crm-maquinia/leads.webp", alt: "Lista de interessados com etapa do funil, score e responsável", caption: "Interessados e funil" },
+              { src: "/assets/projects/crm-maquinia/integracoes.webp", alt: "Integrações com os portais imobiliários e status de publicação", caption: "Integração com portais" },
+            ],
+          },
           accent: "#6d28d9",
           live: "https://app.maquinia.com.br/",
           closedSource: "Código fechado — é o produto interno da empresa.",
@@ -149,6 +178,7 @@ export const content: Record<Locale, Content> = {
         {
           slug: "d-a-leiloes",
           title: "D.A — controle financeiro",
+          shortTitle: "D.A Financeiro",
           context: "Projeto próprio, 2026",
           story: [
             "Uma operação de leilões controlava dinheiro em planilhas paralelas, com todo mundo enxergando tudo. Construí o app que ocupou esse lugar: Next.js 16 com Server Actions, permissão por perfil no Supabase com RLS e validação com Zod em toda entrada.",
@@ -171,6 +201,15 @@ export const content: Record<Locale, Content> = {
           stack: ["Next.js", "React", "Mapbox", "Zod", "Testing Library", "sharp"],
           image: "/assets/projects/sites-renderer.png",
           imageAlt: "Tela do Sites Renderer",
+          gallery: {
+            note: "Telas do site de demonstração, gerado pelo motor",
+            shots: [
+              { src: "/assets/projects/sites-renderer/home.webp", alt: "Página inicial de uma imobiliária com busca por voz e assistente de IA", caption: "Página inicial" },
+              { src: "/assets/projects/sites-renderer/busca-mapa.webp", alt: "Busca de imóveis por bairro no mapa do Mapbox, com a opção de desenhar a área", caption: "Busca no mapa" },
+              { src: "/assets/projects/sites-renderer/imovel.webp", alt: "Página de um imóvel com preço, conversa com a IA e pré-agendamento de visita", caption: "Página do imóvel" },
+              { src: "/assets/projects/sites-renderer/destaques.webp", alt: "Imóveis em destaque com sugestões da IA e preço por metro quadrado", caption: "Destaques da IA" },
+            ],
+          },
           accent: "#4338ca",
           live: "https://exemplo.app.maquinia.com.br/",
           closedSource: "Código fechado — é o produto interno da empresa.",
@@ -259,10 +298,10 @@ export const content: Record<Locale, Content> = {
 
   en: {
     meta: {
-      title: "Pedro Augusto — full stack developer",
+      title: "Pedro Augusto — full stack developer in Goiânia, Brazil",
       description:
-        "Full stack developer in Goiânia, Brazil. I architected and wrote the AI-powered CRM that 200+ clients use to sell. React, Next.js, Node and PostgreSQL.",
-      ogAlt: "Pedro Augusto, full stack developer",
+        "Full stack developer in Goiânia, Brazil. I architect and build the AI-powered CRM 200+ clients use to sell. React, Next.js, Node.js, TypeScript and PostgreSQL.",
+      ogAlt: "Pedro Augusto, full stack developer in Goiânia, Brazil",
     },
     nav: {
       work: "Work",
@@ -293,19 +332,45 @@ export const content: Record<Locale, Content> = {
           title: "CRM MaquinIA",
           context: "Grupo Máquina de Vendas, 2026",
           story: [
-            "The business ran on spreadsheets, one per agent, no trace of a lead. I took on the system that replaced it and built both ends: a Node and Express API, JWT authentication with role-based access enforced inside PostgreSQL itself, typed queries through Kysely, a phased portfolio importer, and the AI layer that drives the conversation.",
-            "More than 200 clients use it daily. I covered the critical path with Playwright, API integration tests and tests against the database itself, because a permission bug here leaks one client's data into another's.",
+            "The business ran on spreadsheets, one per agent, no trace of a lead. I am the architect and lead developer of the system that replaced them, from the database to the screen: PostgreSQL on Supabase with row-level security (RLS) on every table, a Node and Express API with typed queries through Kysely, nearly a hundred edge functions, and Redis queues and caching on the server.",
+            "Customer service happens on WhatsApp. I integrated the Evolution API and Meta's official API, with real-time conversations, message templates and scheduled broadcasts, plus the AI that replies, qualifies the lead and books the visit, with a swappable model provider. Listings get published to the real-estate portals: ZAP, VivaReal, ImovelWeb and Chaves na Mão.",
+            "I also built the agents' mobile app, in React Native with Expo, on the same backend: conversations, schedule, contacts, and adding a listing by voice, talking to the AI.",
+            "More than 200 clients use it daily, and a permission bug here leaks one client's data into another's. That's why there are over 700 test files: Vitest on the interface, Deno tests for the edge functions, RLS tests run against the database itself and Playwright on the critical flows, plus a k6 load test for 700 concurrent users. CI runs lint, type checks, tests and the build on every change.",
           ],
-          stack: ["TypeScript", "Node.js", "Express", "JWT", "RBAC", "PostgreSQL", "React", "Playwright"],
+          stack: [
+            "TypeScript",
+            "React",
+            "Node.js",
+            "Express",
+            "Supabase",
+            "PostgreSQL (RLS)",
+            "Redis",
+            "Deno",
+            "React Native (Expo)",
+            "WhatsApp API",
+            "Vitest",
+            "Playwright",
+            "k6",
+          ],
           image: "/assets/projects/crm-maquinia.png",
           imageAlt: "CRM MaquinIA screen",
+          gallery: {
+            note: "Screens from the redesign prototype",
+            shots: [
+              { src: "/assets/projects/crm-maquinia/imoveis.webp", alt: "Property portfolio as cards, with filters and indicators", caption: "Property portfolio" },
+              { src: "/assets/projects/crm-maquinia/imovel-detalhe.webp", alt: "An apartment's record with gallery, prices and owner", caption: "Property record" },
+              { src: "/assets/projects/crm-maquinia/leads.webp", alt: "Leads list with funnel stage, score and owner", caption: "Leads and funnel" },
+              { src: "/assets/projects/crm-maquinia/integracoes.webp", alt: "Integrations with real-estate portals and publishing status", caption: "Portal integrations" },
+            ],
+          },
           accent: "#6d28d9",
-          live: "https://os.maquinia.com.br/",
+          live: "https://app.maquinia.com.br/",
           closedSource: "Closed source — it is the company's internal product.",
         },
         {
           slug: "d-a-leiloes",
           title: "D.A — financial control",
+          shortTitle: "D.A Finance",
           context: "Own project, 2026",
           story: [
             "An auction business tracked money across parallel spreadsheets, with no reliable history and everyone seeing everything. I built the app that took its place: Next.js 16 with Server Actions, role-based auth on Supabase with RLS, and Zod validation at every entry point — because bad data on the way in is what breaks the month-end close.",
@@ -328,7 +393,17 @@ export const content: Record<Locale, Content> = {
           stack: ["Next.js", "React", "Mapbox", "Zod", "Testing Library", "sharp"],
           image: "/assets/projects/sites-renderer.png",
           imageAlt: "Sites Renderer screen",
+          gallery: {
+            note: "Screens from the demo site, generated by the engine",
+            shots: [
+              { src: "/assets/projects/sites-renderer/home.webp", alt: "An agency's home page with voice search and an AI assistant", caption: "Home page" },
+              { src: "/assets/projects/sites-renderer/busca-mapa.webp", alt: "Property search by neighbourhood on a Mapbox map, with draw-an-area", caption: "Map search" },
+              { src: "/assets/projects/sites-renderer/imovel.webp", alt: "A property page with price, chat with the AI and visit pre-booking", caption: "Property page" },
+              { src: "/assets/projects/sites-renderer/destaques.webp", alt: "Featured listings with AI suggestions and price per square metre", caption: "AI picks" },
+            ],
+          },
           accent: "#4338ca",
+          live: "https://exemplo.app.maquinia.com.br/",
           closedSource: "Closed source — it is the company's internal product.",
         },
       ],

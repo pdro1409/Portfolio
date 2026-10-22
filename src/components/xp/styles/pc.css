@@ -1,0 +1,419 @@
+/*
+ * O PC da entrada, no estilo do ste16bit: plástico bege desenhado com
+ * sombras internas (sem 3D), monitor CRT em cima do gabinete deitado.
+ * Tamanho lógico 1000x1060, escalado inteiro para caber na janela.
+ */
+
+:root {
+  --beige-hi: #e6e0d0;
+  --beige: #d6cfbb;
+  --beige-lo: #c4bca6;
+  --beige-edge: #aea690;
+  --bezel: #9b937c;
+  --bezel-edge: #857d67;
+}
+
+.pc-room {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 50% 45% at 50% 46%, #464b55 0%, transparent 75%),
+    radial-gradient(ellipse at 50% 35%, #2b2e35 0%, #16181c 65%, #0e0f12 100%);
+}
+
+.pc-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.pc-stage[data-stage="zooming"] {
+  transition: transform 1.3s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.pc-stage[data-stage="leaving"] {
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.pc-fit {
+  position: relative;
+  flex: none;
+}
+
+.pc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1000px;
+  height: 1060px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top left;
+}
+
+/* ---------- Monitor ---------- */
+
+.pc-monitor {
+  width: 1000px;
+  height: 770px;
+  box-sizing: border-box;
+  padding: 46px 72px 0;
+  border-radius: 26px 26px 20px 20px;
+  background: linear-gradient(180deg, var(--beige-hi) 0%, var(--beige) 35%, var(--beige-lo) 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -12px 0 var(--beige-edge),
+    inset 10px 0 0 rgba(255, 255, 255, 0.18),
+    inset -10px 0 0 rgba(0, 0, 0, 0.06),
+    0 40px 70px -30px rgba(0, 0, 0, 0.75);
+}
+
+.pc-bezel {
+  width: 856px;
+  height: 656px;
+  box-sizing: border-box;
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #a39b84, var(--bezel) 50%, #918972);
+  box-shadow:
+    inset 0 0 0 3px var(--bezel-edge),
+    inset 0 8px 16px rgba(0, 0, 0, 0.35),
+    0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+.pc-screen {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  overflow: hidden;
+  /* Vidro do CRT levemente abaulado. */
+  border-radius: 30px / 36px;
+  background: radial-gradient(ellipse at 45% 40%, #24272d 0%, #0b0c0e 75%);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.9);
+}
+
+.pc-image {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: #000;
+}
+
+.pc-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pc-screen[data-on="true"] .pc-image {
+  animation: crt-on 0.52s ease-out forwards;
+}
+
+.pc-stage[data-stage="zoomed"] .pc-image {
+  opacity: 1;
+}
+
+.pc-stage[data-stage="leaving"] .pc-image {
+  animation: crt-off 0.45s ease-in forwards;
+}
+
+/* A linha que abre do meio, como um tubo esquentando. */
+@keyframes crt-on {
+  0% {
+    opacity: 1;
+    transform: scale(0.5, 0.004);
+    filter: brightness(5);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1, 0.004);
+    filter: brightness(4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1, 1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes crt-off {
+  0% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1, 0.004);
+    filter: brightness(4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0, 0.004);
+    filter: brightness(6);
+  }
+}
+
+.pc-scanlines,
+.pc-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.pc-scanlines {
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
+}
+
+.pc-glare {
+  background:
+    radial-gradient(ellipse 60% 40% at 28% 12%, rgba(255, 255, 255, 0.16), transparent 70%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, transparent 40%);
+}
+
+.pc-chin {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 30px;
+}
+
+.pc-badge {
+  margin-right: auto;
+  font-family: var(--font-title);
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  color: #a39b85;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.pc-knobs {
+  display: flex;
+  gap: 10px;
+}
+
+.pc-knobs i {
+  width: 34px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--beige-lo);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -3px 0 var(--beige-edge);
+}
+
+.pc-led {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #b9822e;
+  box-shadow: 0 0 8px 1px rgba(230, 150, 40, 0.55);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.pc-led[data-on="true"] {
+  background: #33ff6e;
+  box-shadow: 0 0 22px 3px #12d84a;
+}
+
+/* ---------- Pé do monitor ---------- */
+
+.pc-neck {
+  width: 520px;
+  height: 46px;
+  border-radius: 260px 260px 0 0 / 46px 46px 0 0;
+  background: linear-gradient(180deg, var(--beige-lo), var(--beige));
+  box-shadow: inset 0 10px 8px -4px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- Gabinete deitado ---------- */
+
+.pc-case {
+  position: relative;
+  width: 1000px;
+  height: 236px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  align-items: center;
+  padding: 0 52px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--beige-hi) 0%, var(--beige) 30%, var(--beige-lo) 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -14px 0 var(--beige-edge),
+    0 50px 60px -30px rgba(0, 0, 0, 0.85);
+}
+
+.pc-drives {
+  display: grid;
+  gap: 18px;
+}
+
+.pc-floppy,
+.pc-cdrom {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 320px;
+  border-radius: 8px;
+  background: var(--beige-lo);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -4px 0 var(--beige-edge),
+    0 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.pc-floppy {
+  height: 50px;
+}
+
+.pc-floppy i {
+  width: 230px;
+  height: 10px;
+  border-radius: 5px;
+  background: #2f2c27;
+  box-shadow: inset 0 3px 3px rgba(0, 0, 0, 0.6);
+}
+
+.pc-floppy::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 9px;
+  width: 26px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--beige-edge);
+}
+
+.pc-cdrom {
+  height: 62px;
+}
+
+.pc-cdrom i {
+  width: 280px;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.pc-power-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.pc-power {
+  width: 84px;
+  height: 84px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 32%, #f0ead9 0%, #d4ccb6 60%, #c3bba4 100%);
+  box-shadow:
+    0 0 0 9px var(--beige-lo),
+    0 0 0 11px var(--beige-edge),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.18),
+    inset 0 3px 2px rgba(255, 255, 255, 0.7);
+  font-size: 34px;
+  line-height: 1;
+  color: #7b735f;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  animation: power-pulse 2.2s ease-in-out infinite;
+}
+
+.pc-power[data-pressed="true"] {
+  transform: translateY(3px) scale(0.96);
+  box-shadow:
+    0 0 0 9px var(--beige-lo),
+    0 0 0 11px var(--beige-edge),
+    inset 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.pc-power:hover:not(:disabled) {
+  color: #3d7be0;
+}
+
+.pc-power:disabled {
+  cursor: default;
+  animation: none;
+}
+
+.pc-power:focus-visible {
+  outline: 3px solid #5aa7ff;
+  outline-offset: 14px;
+}
+
+@keyframes power-pulse {
+  50% {
+    box-shadow:
+      0 0 0 9px var(--beige-lo),
+      0 0 0 11px var(--beige-edge),
+      0 0 34px 14px rgba(110, 180, 255, 0.45),
+      inset 0 -5px 8px rgba(0, 0, 0, 0.18),
+      inset 0 3px 2px rgba(255, 255, 255, 0.7);
+  }
+}
+
+.pc-vents {
+  justify-self: end;
+  width: 230px;
+  height: 130px;
+  border-radius: 10px;
+  background: repeating-linear-gradient(90deg, #3a3631 0 7px, transparent 7px 16px);
+  box-shadow: inset 0 0 0 10px var(--beige);
+  opacity: 0.55;
+}
+
+.pc-hint {
+  margin: 26px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.82);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.pc-hint[data-visible="true"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-power {
+    animation: none;
+  }
+  .pc-stage[data-stage] {
+    transition: none;
+  }
+}
+
+/* Na aproximação, o vidro do CRT some para encaixar no boot em tela cheia. */
+.pc-scanlines,
+.pc-glare,
+.pc-screen {
+  transition:
+    opacity 0.9s ease,
+    border-radius 0.9s ease;
+}
+
+.pc-stage[data-stage="zooming"] .pc-scanlines,
+.pc-stage[data-stage="zooming"] .pc-glare,
+.pc-stage[data-stage="zoomed"] .pc-scanlines,
+.pc-stage[data-stage="zoomed"] .pc-glare {
+  opacity: 0;
+}
+
+.pc-stage[data-stage="zooming"] .pc-screen,
+.pc-stage[data-stage="zoomed"] .pc-screen {
+  border-radius: 0;
+}
