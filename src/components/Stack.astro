@@ -16,16 +16,26 @@ const t = getContent(locale);
       {t.stack.title}
     </h2>
 
-    <div class="mt-10 grid gap-6 md:grid-cols-[17rem_1fr] md:gap-14">
-      <p class="text-sm text-ink-faint">{t.stack.lead}</p>
-      <TechBadges items={t.stack.primary} escala="grande" />
-    </div>
-
-    <div
-      class="mt-10 grid gap-6 border-t border-paper-edge pt-10 md:grid-cols-[17rem_1fr] md:gap-14"
-    >
-      <p class="text-sm text-ink-faint">{t.stack.secondaryLead}</p>
-      <TechBadges items={t.stack.secondary} escala="pequeno" />
-    </div>
+    {
+      t.stack.groups.map((group, index) => (
+        <div
+          class:list={[
+            "grid gap-6 md:grid-cols-[17rem_1fr] md:gap-14",
+            index === 0 ? "mt-10" : "mt-10 border-t border-paper-edge pt-10",
+          ]}
+        >
+          <h3 class="text-sm font-medium text-ink-faint">{group.title}</h3>
+          <div>
+            <TechBadges
+              items={group.items}
+              escala={index === 0 ? "grande" : "pequeno"}
+            />
+            {group.note && (
+              <p class="mt-4 text-sm text-ink-faint">{group.note}</p>
+            )}
+          </div>
+        </div>
+      ))
+    }
   </div>
 </section>

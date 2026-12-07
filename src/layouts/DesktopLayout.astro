@@ -1,6 +1,8 @@
 ---
 import SeoHead from "../components/SeoHead.astro";
+import Analytics from "@vercel/analytics/astro";
 import { getContent, PROFILE, type Locale } from "../data/content";
+import { PAGE_PATHS } from "../components/seo/routes";
 
 interface Props {
   locale: Locale;
@@ -8,13 +10,14 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getContent(locale);
-const simpleHref = locale === "pt" ? "/" : "/en/";
+const simpleHref = PAGE_PATHS.home[locale];
 ---
 
 <!doctype html>
 <html lang={locale === "pt" ? "pt-BR" : "en"}>
   <head>
     <SeoHead locale={locale} kind="xp" />
+    <Analytics />
   </head>
 
   <body class="xp-page">

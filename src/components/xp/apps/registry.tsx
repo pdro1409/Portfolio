@@ -1,4 +1,4 @@
-import { PROFILE, type Content, type Locale } from "../../../data/content";
+import { RESUME, type Content, type Locale } from "../../../data/content";
 import type { AppId, Rect, WindowAction, WindowState } from "../../../lib/desktop/windows";
 import type { WindowKind } from "../desktop/Window";
 import type { UI } from "../ui";
@@ -27,8 +27,8 @@ export const ICON = (name: string) => `/xp/icons/${name}.png`;
 export const windowId = (app: AppId, payload?: string): string =>
   payload ? `${app}:${payload}` : app;
 
-export const openResume = (): void => {
-  window.open(PROFILE.resume, "_blank", "noopener");
+export const openResume = (locale: Locale): void => {
+  window.open(RESUME[locale], "_blank", "noopener");
 };
 
 const jobPayload = (i: number) => `job-${i}`;
@@ -61,13 +61,13 @@ function folderIcon(folder: string | undefined): string {
 
 /** O que aparece dentro de "Meu computador". */
 function computerEntries(ctx: AppContext): Entry[] {
-  const { content, ui, open } = ctx;
+  const { content, ui, locale, open } = ctx;
   return [
     { id: "a", label: ui.floppyDrive, icon: ICON("floppy-drive"), onOpen: () => open("explorer", "a") },
     { id: "projects", label: ui.projectsFolder, icon: ICON("my-documents"), onOpen: () => open("explorer", "projects") },
     { id: "path", label: ui.careerFolder, icon: ICON("folder"), onOpen: () => open("explorer", "path") },
     { id: "readme", label: ui.readme, icon: ICON("text"), onOpen: () => open("notepad", "readme") },
-    { id: "resume", label: ui.resume, icon: ICON("pdf"), onOpen: openResume },
+    { id: "resume", label: ui.resume, icon: ICON("pdf"), onOpen: () => openResume(locale) },
   ];
 }
 

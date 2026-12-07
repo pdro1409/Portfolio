@@ -6,10 +6,10 @@ export type PageKind = "home" | "xp";
 /** Caminho da mesma página em cada língua. */
 export type LocalizedPaths = Readonly<Record<Locale, string>>;
 
-export const LOCALES: readonly Locale[] = ["pt", "en"];
+export const LOCALES: readonly Locale[] = ["en", "pt"];
 
-/** Português é a língua padrão: é para ele que o x-default aponta. */
-export const DEFAULT_LOCALE: Locale = "pt";
+/** Inglês é a língua padrão: é para ele que o x-default aponta. */
+export const DEFAULT_LOCALE: Locale = "en";
 
 /**
  * Fonte única dos endereços do site. Head, hreflang e sitemap saem daqui,
@@ -17,8 +17,8 @@ export const DEFAULT_LOCALE: Locale = "pt";
  * Todos terminam em barra, igual ao que o build estático gera.
  */
 export const PAGE_PATHS: Readonly<Record<PageKind, LocalizedPaths>> = {
-  home: { pt: "/", en: "/en/" },
-  xp: { pt: "/xp/", en: "/en/xp/" },
+  home: { en: "/", pt: "/pt/" },
+  xp: { en: "/xp/", pt: "/pt/xp/" },
 };
 
 /** Código de língua para hreflang e inLanguage. */

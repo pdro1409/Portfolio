@@ -33,7 +33,7 @@ describe("buildStructuredData", () => {
       givenName: "Pedro",
       familyName: "Augusto",
       sameAs: [PROFILE.linkedin, PROFILE.github],
-      worksFor: { "@type": "Organization", name: "Grupo Máquina de Vendas" },
+      worksFor: { "@type": "Organization", name: "MaquinIA" },
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "Centro Universitário Alves Faria",
@@ -48,11 +48,11 @@ describe("buildStructuredData", () => {
   });
 
   it("marca a home como ProfilePage com a pessoa como entidade principal", () => {
-    const page = nodeOfType(build("en", "home"), "ProfilePage");
+    const page = nodeOfType(build("pt", "home"), "ProfilePage");
 
     expect(page).toMatchObject({
-      url: `${SITE}/en/`,
-      inLanguage: "en",
+      url: `${SITE}/pt/`,
+      inLanguage: "pt-BR",
       mainEntity: { "@id": `${SITE}/#person` },
       isPartOf: { "@id": `${SITE}/#website` },
     });
@@ -77,7 +77,8 @@ describe("buildStructuredData", () => {
     const data = build("pt", "xp");
 
     expect(nodeOfType(data, "ItemList")).toBeUndefined();
-    expect(nodeOfType(data, "WebPage")).toMatchObject({ url: `${SITE}/xp/` });
+    expect(nodeOfType(data, "WebPage")).toMatchObject({ url: `${SITE}/pt/xp/` });
+    expect(nodeOfType(build("en", "xp"), "WebPage")).toMatchObject({ url: `${SITE}/xp/` });
   });
 
   it("serializa sem permitir fechar a tag script", () => {

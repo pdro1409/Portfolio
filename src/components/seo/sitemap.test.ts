@@ -13,9 +13,9 @@ describe("buildSitemap", () => {
   it("lista o portfólio e o desktop interativo nas duas línguas", () => {
     expect(locs(xml)).toEqual([
       `${SITE}/`,
-      `${SITE}/en/`,
+      `${SITE}/pt/`,
       `${SITE}/xp/`,
-      `${SITE}/en/xp/`,
+      `${SITE}/pt/xp/`,
     ]);
   });
 
@@ -27,11 +27,11 @@ describe("buildSitemap", () => {
     expect(xml).toContain(`<lastmod>${LASTMOD}</lastmod>`);
   });
 
-  it("liga cada página às versões irmãs, com x-default no português", () => {
-    const xpEntry = xml.split("<url>").find((entry) => entry.includes(`<loc>${SITE}/en/xp/</loc>`));
+  it("liga cada página às versões irmãs, com x-default no inglês", () => {
+    const xpEntry = xml.split("<url>").find((entry) => entry.includes(`<loc>${SITE}/pt/xp/</loc>`));
 
-    expect(xpEntry).toContain(`hreflang="pt-BR" href="${SITE}/xp/"`);
-    expect(xpEntry).toContain(`hreflang="en" href="${SITE}/en/xp/"`);
+    expect(xpEntry).toContain(`hreflang="en" href="${SITE}/xp/"`);
+    expect(xpEntry).toContain(`hreflang="pt-BR" href="${SITE}/pt/xp/"`);
     expect(xpEntry).toContain(`hreflang="x-default" href="${SITE}/xp/"`);
   });
 });

@@ -26,7 +26,7 @@ const linha = t.experience.items.map((job, indice) => ({
     <ol class="mt-14">
       {
         linha.map(({ job, ehAtual, ehUltimo }) => (
-          <li>
+          <li data-reveal>
             {/*
               Tudo mora dentro da coluna com a borda, para a régua seguir
               contínua entre os itens. No desktop o período sai para a
@@ -47,16 +47,24 @@ const linha = t.experience.items.map((job, indice) => ({
                 {job.period}
               </p>
 
+              {/* Ponto na régua: o cargo atual ganha um ponto maior, em ultramarino. */}
               <span
                 class:list={[
-                  "absolute top-1.5 -left-[5.5px] h-2.5 w-2.5 rounded-full ring-4 ring-paper",
-                  ehAtual ? "bg-signal" : "bg-paper-edge",
+                  "absolute rounded-full ring-4 ring-paper",
+                  ehAtual
+                    ? "top-1 -left-[7.5px] h-3.5 w-3.5 bg-signal"
+                    : "top-1.5 -left-[5.5px] h-2.5 w-2.5 bg-paper-edge",
                 ]}
                 aria-hidden="true"
               />
 
-              <h3 class="text-lg font-semibold tracking-[-0.015em]">
+              <h3 class="flex flex-wrap items-baseline gap-x-3 text-lg font-semibold tracking-[-0.015em]">
                 {job.company}
+                {ehAtual && (
+                  <span class="text-xs font-medium uppercase tracking-[0.08em] text-signal">
+                    {t.experience.current}
+                  </span>
+                )}
               </h3>
               <p class="mt-0.5 text-sm text-ink-soft">{job.role}</p>
 
@@ -67,6 +75,20 @@ const linha = t.experience.items.map((job, indice) => ({
               </div>
 
               <p class="mt-4 text-sm text-ink-faint">{job.stack.join(", ")}</p>
+
+              {/*
+                Sub-marco dentro do cargo (ex.: o grounded-agent na MaquinIA):
+                ponto pequeno vazado na mesma régua, com link para o projeto.
+              */}
+              {job.milestone && (
+                <p class="relative mt-8 text-sm text-ink-soft">
+                  <span
+                    class="absolute top-1.5 -left-[calc(2rem+4.5px)] h-2 w-2 rounded-full border border-ink-faint bg-paper ring-4 ring-paper"
+                    aria-hidden="true"
+                  />
+                  <a href="#grounded-agent" class="link-tinta">{job.milestone}</a>
+                </p>
+              )}
             </div>
           </li>
         ))

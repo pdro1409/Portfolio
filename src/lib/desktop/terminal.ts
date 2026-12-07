@@ -228,8 +228,8 @@ const QUESTIONS: readonly Question[] = [
     answer: (c) => c.about.languages.items.map((l) => `${l.name} (${l.level})`),
   },
   {
-    pt: "Por que full stack?",
-    en: "Why full stack?",
+    pt: "O que você gosta no trabalho com IA?",
+    en: "What do you like about AI work?",
     answer: (c) => [c.about.body[0] ?? ""],
   },
   {

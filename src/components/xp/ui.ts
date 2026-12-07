@@ -1,4 +1,5 @@
 import type { Locale } from "../../data/content";
+import { PAGE_PATHS } from "../seo/routes";
 
 /**
  * Textos do "sistema": menu Iniciar, barra de tarefas, avisos. O conteúdo
@@ -77,10 +78,10 @@ const ui = {
     restart: "Reiniciar",
     textVersion: "Versão em texto",
     otherLanguage: "English",
-    otherLanguageHref: "/en/xp/",
+    otherLanguageHref: PAGE_PATHS.xp.en,
     simpleLead: "Prefere ler em texto?",
     simpleLink: "Abrir a versão simples",
-    simpleHref: "/",
+    simpleHref: PAGE_PATHS.home.pt,
     openHint: "Aperte o botão de ligar",
     powerButton: "Ligar o computador",
     viewOutside: "Ver de fora",
@@ -89,7 +90,7 @@ const ui = {
     zoomScreen: "Chegar perto da tela",
     floppyOnTable: (title: string) => `Disquete ${title}: arraste até o drive do PC ou aperte Enter`,
     welcomeTitle: "Para começar, clique no seu nome de usuário",
-    welcomeRole: "Desenvolvedor full stack",
+    welcomeRole: "AI Engineer",
     welcomeFoot: "Depois de fazer logon, você pode explorar os projetos, a trajetória e o currículo.",
     minimize: "Minimizar",
     maximize: "Maximizar",
@@ -120,7 +121,7 @@ const ui = {
     system: {
       tab: "Geral",
       os: "Sistema:",
-      osValue: ["Microsoft Windows XP", "Professional", "Versão Full Stack 2026"],
+      osValue: ["Microsoft Windows XP", "Professional", "Versão AI Engineer 2026"],
       registered: "Registrado para:",
       computer: "Computador:",
       career: "Trajetória:",
@@ -201,10 +202,10 @@ const ui = {
     restart: "Restart",
     textVersion: "Text version",
     otherLanguage: "Português",
-    otherLanguageHref: "/xp/",
+    otherLanguageHref: PAGE_PATHS.xp.pt,
     simpleLead: "Rather read plain text?",
     simpleLink: "Open the simple version",
-    simpleHref: "/en/",
+    simpleHref: PAGE_PATHS.home.en,
     openHint: "Press the power button",
     powerButton: "Turn on the computer",
     viewOutside: "View from outside",
@@ -213,7 +214,7 @@ const ui = {
     zoomScreen: "Get closer to the screen",
     floppyOnTable: (title: string) => `${title} floppy: drag it into the PC's drive or press Enter`,
     welcomeTitle: "To begin, click your user name",
-    welcomeRole: "Full stack developer",
+    welcomeRole: "AI Engineer",
     welcomeFoot: "After you log on, you can explore the projects, the career path and the résumé.",
     minimize: "Minimize",
     maximize: "Maximize",
@@ -244,7 +245,7 @@ const ui = {
     system: {
       tab: "General",
       os: "System:",
-      osValue: ["Microsoft Windows XP", "Professional", "Version Full Stack 2026"],
+      osValue: ["Microsoft Windows XP", "Professional", "Version AI Engineer 2026"],
       registered: "Registered to:",
       computer: "Computer:",
       career: "Career:",

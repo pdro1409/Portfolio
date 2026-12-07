@@ -22,8 +22,8 @@ export type StructuredDataInput = {
 };
 
 const JOB_TITLE: Readonly<Record<Locale, string>> = {
-  pt: "Desenvolvedor full stack",
-  en: "Full stack developer",
+  pt: "AI Engineer",
+  en: "AI Engineer",
 };
 
 /** "UNIALFA — Centro Universitário Alves Faria" vira sigla e nome completo. */

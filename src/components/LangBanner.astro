@@ -1,0 +1,84 @@
+---
+import { getContent } from "../data/content";
+import { PAGE_PATHS } from "./seo/routes";
+
+// Só existe na versão EN. O texto é em português de propósito: a faixa só
+// aparece para quem tem o navegador em português.
+const t = getContent("en").langBanner;
+---
+
+<aside
+  id="pt-banner"
+  lang="pt-BR"
+  aria-label={t.cta}
+  hidden
+  class="fixed inset-x-4 bottom-4 z-40 mx-auto max-w-md border border-paper-edge bg-paper-deep shadow-sm"
+>
+  <div class="flex items-center gap-3 py-2 pr-2 pl-4 text-sm">
+    <p class="flex-1 text-ink-soft">
+      {t.text}
+      <a
+        href={PAGE_PATHS.home.pt}
+        hreflang="pt-BR"
+        class="link-tinta font-medium whitespace-nowrap"
+      >
+        {t.cta}
+      </a>
+    </p>
+    <button
+      type="button"
+      data-pt-banner-dismiss
+      aria-label={t.dismiss}
+      class="inline-flex h-11 w-11 shrink-0 items-center justify-center text-ink-faint hover:text-ink"
+    >
+      <svg
+        aria-hidden="true"
+        width="14"
+        height="14"
+        viewBox="0 0 14 14"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+      >
+        <path d="M2 2l10 10M12 2L2 12"></path>
+      </svg>
+    </button>
+  </div>
+</aside>
+
+<script>
+  import { PT_BANNER_KEY, shouldShowPtBanner } from "../lib/langBanner";
+
+  // localStorage pode lançar (Safari em modo privado, cookies bloqueados).
+  const lerFechado = () => {
+    try {
+      return localStorage.getItem(PT_BANNER_KEY) === "1";
+    } catch {
+      return false;
+    }
+  };
+
+  const gravarFechado = () => {
+    try {
+      localStorage.setItem(PT_BANNER_KEY, "1");
+    } catch {
+      // Sem armazenamento: some só nesta visita.
+    }
+  };
+
+  const banner = document.getElementById("pt-banner");
+  const languages = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language];
+
+  if (banner && shouldShowPtBanner("en", languages, lerFechado())) {
+    banner.hidden = false;
+    banner
+      .querySelector("[data-pt-banner-dismiss]")
+      ?.addEventListener("click", () => {
+        gravarFechado();
+        banner.hidden = true;
+      });
+  }
+</script>

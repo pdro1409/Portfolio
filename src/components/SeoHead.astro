@@ -27,7 +27,7 @@ const meta = getPageMeta(locale, kind);
 const paths = PAGE_PATHS[kind];
 
 // Canonical vem da tabela de rotas, sempre com barra no fim, e não da URL
-// da requisição: assim /en e /en/ nunca viram duas páginas para o Google.
+// da requisição: assim /pt e /pt/ nunca viram duas páginas para o Google.
 const canonical = absoluteUrl(paths[locale], site);
 const ogImage = absoluteUrl(OG_IMAGE.path, site);
 const isHome = kind === "home";

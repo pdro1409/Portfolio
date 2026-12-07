@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="t">
+  <title id="t">grounded-agent: Understand (LLM), Decide (code), Respond (LLM), Guardrail (code)</title>
+  <rect width="1200" height="750" fill="#edede7"/>
+  <g font-family="'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif" fill="#1a1d1a">
+    <text x="80" y="96" font-size="34" font-weight="700">grounded-agent</text>
+    <text x="80" y="136" font-size="22" fill="#4a4f49">The LLM understands and writes. Code decides. A guardrail checks every number.</text>
+
+    <text x="80" y="214" font-size="18" fill="#797e77">customer message</text>
+    <path d="M100 226 V252" stroke="#797e77" stroke-width="2"/>
+
+    <g>
+      <rect x="80" y="256" width="250" height="150" fill="#e3e3db" stroke="#d3d4c9" stroke-width="2"/>
+      <text x="104" y="300" font-size="15" fill="#797e77">1 · LLM</text>
+      <text x="104" y="336" font-size="28" font-weight="700">Understand</text>
+      <text x="104" y="372" font-size="17" fill="#4a4f49">JSON schema output</text>
+    </g>
+    <path d="M330 331 H352" stroke="#1a1d1a" stroke-width="2"/>
+    <g>
+      <rect x="352" y="256" width="250" height="150" fill="#e3e3db" stroke="#d3d4c9" stroke-width="2"/>
+      <text x="376" y="300" font-size="15" fill="#797e77">2 · code</text>
+      <text x="376" y="336" font-size="28" font-weight="700">Decide</text>
+      <text x="376" y="372" font-size="17" fill="#4a4f49">search · book · hand off</text>
+    </g>
+    <path d="M602 331 H624" stroke="#1a1d1a" stroke-width="2"/>
+    <g>
+      <rect x="624" y="256" width="250" height="150" fill="#e3e3db" stroke="#d3d4c9" stroke-width="2"/>
+      <text x="648" y="300" font-size="15" fill="#797e77">3 · LLM</text>
+      <text x="648" y="336" font-size="28" font-weight="700">Respond</text>
+      <text x="648" y="372" font-size="17" fill="#4a4f49">only the facts it got</text>
+    </g>
+    <path d="M874 331 H896" stroke="#1a1d1a" stroke-width="2"/>
+    <g>
+      <rect x="896" y="256" width="224" height="150" fill="#edede7" stroke="#2b3fd9" stroke-width="3"/>
+      <text x="920" y="300" font-size="15" fill="#2b3fd9">4 · code</text>
+      <text x="920" y="336" font-size="28" font-weight="700">Guardrail</text>
+      <text x="920" y="372" font-size="17" fill="#4a4f49">numbers must trace</text>
+    </g>
+
+    <path d="M80 480 H1120" stroke="#d3d4c9" stroke-width="2"/>
+    <text x="80" y="560" font-size="72" font-weight="700" fill="#2b3fd9">16 / 16</text>
+    <text x="80" y="606" font-size="22" fill="#4a4f49">invented drafts blocked before reaching the customer</text>
+    <text x="80" y="672" font-size="18" fill="#797e77">Python · Claude API · evals in CI, offline mode without an API key</text>
+  </g>
+</svg>
