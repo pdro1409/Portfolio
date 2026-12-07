@@ -43,8 +43,13 @@ export type HeroMetric = {
   label: string;
 };
 
-/** Uma decisão de arquitetura: problema → escolha → custo. */
-export type Decision = { title: string; problem: string; choice: string; cost: string };
+/** Um trecho do caminho da mensagem no system design: passos e a garantia que o trecho dá. */
+export type FlowStage = {
+  name: string;
+  steps: { name: string; detail: string }[];
+  guarantee: string;
+  highlight?: boolean;
+};
 
 /** `name` é o repositório em github.com/pdro1409; a descrição é nossa, não a da API. */
 export type FeaturedRepo = { name: string; description: string };
@@ -80,15 +85,10 @@ export type Content = {
     lead: string;
     authorship: string;
     diagramLabel: string;
-    layers: { name: string; detail: string }[];
-    moduleAnatomy: { layer: string; does: string; doesNot: string }[];
-    anatomyTitle: string;
-    anatomyHeaders: { layer: string; does: string; doesNot: string };
-    decisions: Decision[];
-    decisionsTitle: string;
-    decisionLabels: { problem: string; choice: string; cost: string };
-    infra: string[];
-    infraTitle: string;
+    guaranteeLabel: string;
+    /** Trechos do caminho de uma mensagem; só o do agente leva o sinal. */
+    stages: FlowStage[];
+    foundation: { name: string; detail: string; guarantee: string; stack: string[] };
   };
   experience: {
     title: string;
@@ -417,125 +417,45 @@ export const content: Record<Locale, Content> = {
     },
     systemDesign: {
       title: "System design · CRM MaquinIA",
-      lead: "The backend behind the agent: a NestJS modular monolith over multi-tenant PostgreSQL, built so one agency never sees another's data and no message is lost or sent twice.",
+      lead: "The path of one lead message, from arrival to reply, and what each stretch guarantees. The model interprets and writes; tested code makes the decisions.",
       authorship: "Architecture designed by me, built with the team",
-      diagramLabel: "CRM MaquinIA architecture, from the incoming lead to the database",
-      anatomyTitle: "Anatomy of a NestJS module",
-      anatomyHeaders: { layer: "Layer", does: "Does", doesNot: "Does not" },
-      decisionsTitle: "Decisions",
-      decisionLabels: { problem: "Problem", choice: "Choice", cost: "Cost" },
-      infraTitle: "Infrastructure and quality",
-      layers: [
-        { name: "Lead", detail: "WhatsApp, real estate portals and agency websites" },
+      diagramLabel: "Path of a lead message through the CRM MaquinIA, from arrival to reply",
+      guaranteeLabel: "Guarantee",
+      stages: [
         {
-          name: "Layered edge",
-          detail: "Cloudflare in front of the API; signed webhooks",
+          name: "In",
+          steps: [
+            { name: "Arrives", detail: "WhatsApp, real estate portals and agency websites, through signed webhooks" },
+            { name: "Groups", detail: "Messages in a row wait 10 s and become a single turn" },
+          ],
+          guarantee: "A burst of messages gets one reply, not five.",
         },
         {
-          name: "NestJS API — modular monolith",
-          detail: "Properties · leads · WhatsApp · distribution · proposals · transcription · image reading · owner-reply listening … Each module exposes a single public facade and talks to the others through events (outbox).",
+          name: "Agent",
+          highlight: true,
+          steps: [
+            { name: "Understand", detail: "An LLM reads the conversation and returns JSON: intent and filters" },
+            { name: "Decide in code", detail: "Per-account search, RAG and business rules — no LLM" },
+            { name: "Respond", detail: "An LLM writes using only the facts the code returned" },
+            { name: "Fact check", detail: "Blocks any draft that cites something outside those facts" },
+          ],
+          guarantee: `Nothing invented: on a ${M.evalCases}-case eval, hallucination fell from ${M.hallucination.from}% to ${M.hallucination.to}%.`,
         },
         {
-          name: "Queues and real time",
-          detail: "BullMQ on Valkey feeds a separate NestJS worker; SSE pushes updates to the broker's screen",
-        },
-        {
-          name: "Agent v2",
-          detail: "Understand (LLM → JSON) → code (search, RAG, rules) → Respond (LLM) → fact check",
-        },
-        {
-          name: "Outbound",
-          detail: "Send queue in Postgres → fair dispatcher per number → each number's engine (WAHA | Evolution | Meta)",
-        },
-        {
-          name: "Data",
-          detail: "Multi-tenant PostgreSQL (Supabase) · RLS per account · ~240 data models",
+          name: "Out",
+          steps: [
+            { name: "Queues", detail: "Send queue in Postgres, written in the same transaction as the reply" },
+            { name: "Sends", detail: "Fair dispatcher per number → that number's engine (WAHA, Evolution or Meta)" },
+          ],
+          guarantee: "No message is lost or sent twice.",
         },
       ],
-      moduleAnatomy: [
-        {
-          layer: "Controller",
-          does: "Route, permission guard, contract validation, session",
-          doesNot: "Business rules or SQL",
-        },
-        {
-          layer: "Service",
-          does: "One method per use case: opens the transaction, checks access, applies the rules",
-          doesNot: "SQL — that lives in the repository",
-        },
-        {
-          layer: "Repository",
-          does: "SQL only, inside the transaction it receives",
-          doesNot: "Business rules or opening transactions",
-        },
-        {
-          layer: "Rules",
-          does: "Pure functions, each with tests",
-          doesNot: "I/O — no database, no HTTP",
-        },
-      ],
-      decisions: [
-        {
-          title: "RLS still applies inside the API",
-          problem: "A single bug in the API could leak data from one agency to another.",
-          choice: "Every transaction runs with the user's context, so row-level security keeps filtering rows even for requests that come through the API.",
-          cost: "Every table needs policies, and they need tests: CI fails any table without RLS.",
-        },
-        {
-          title: "Transactions passed explicitly",
-          problem: "With CLS or an interceptor, what runs inside a transaction is invisible in the code.",
-          choice: "The transaction is an explicit parameter, from the service down to the repository.",
-          cost: "One more argument on every repository method.",
-        },
-        {
-          title: "A facade per module, events between modules",
-          problem: "In a monolith, modules reach into each other's internals until nothing can be pulled apart.",
-          choice: "Each module exposes one public facade; cross-module work goes through events written to an outbox.",
-          cost: "More wiring up front, in exchange for a monolith that can be split if it ever needs to be.",
-        },
-        {
-          title: "Rule violations become standard 4xx errors",
-          problem: "A business rule enforced in the database would otherwise surface as a generic 500.",
-          choice: "An exception filter translates the database error code into a standard 4xx with a `code` and a `hint`.",
-          cost: "The mapping has to grow with every new rule.",
-        },
-        {
-          title: "Send queue in Postgres",
-          problem: "A WhatsApp message must never be lost or sent twice.",
-          choice: "The queue lives in Postgres and is written in the producer's own transaction, with idempotency, leases and fencing.",
-          cost: "Database upkeep: a busy queue table needs vacuum and bloat control.",
-        },
-        {
-          title: "One WhatsApp engine per number",
-          problem: "Moving between WhatsApp providers cannot stop customer service.",
-          choice: "Each number runs on its own engine (WAHA, Evolution or Meta) under a single set of rules, so numbers migrate one at a time.",
-          cost: "Each engine's send path has to be maintained until the migration finishes.",
-        },
-        {
-          title: "Exact account filter before the vector",
-          problem: "In a table shared by every account, the vector index alone returns nearest neighbours from other accounts.",
-          choice: "The per-account search filters by account and inventory first, then ranks by exact distance. The HNSW index is reserved for a future global search.",
-          cost: "Search time grows linearly with the size of the account.",
-        },
-        {
-          title: "A 10-second window before the AI turn",
-          problem: "When a lead sends several short messages in a row, each one would trigger its own AI turn.",
-          choice: "Messages are grouped for 10 seconds before the AI takes its turn, so the whole burst gets one reply.",
-          cost: "Up to 10 s of extra wait.",
-        },
-        {
-          title: "Edge functions moving to NestJS",
-          problem: "Logic split between Deno edge functions and the NestJS API means two runtimes to maintain.",
-          choice: "The edge functions are moving into NestJS one at a time, with an old-versus-new parity test before each switch.",
-          cost: "Old and new run side by side until each switch, and the migration is still in progress.",
-        },
-      ],
-      infra: [
-        "Oracle Cloud with infrastructure as code (OpenTofu), deploys without SSH, images pinned by digest.",
-        "CI with lint, strict types, tests and a guard that fails any table without RLS.",
-        "Automated security scanning in CI.",
-        "~160 edge functions, ~890 migrations, ~600 database test files, ~200 end-to-end tests.",
-      ],
+      foundation: {
+        name: "Underneath it all",
+        detail: "A NestJS modular monolith over multi-tenant PostgreSQL. Modules talk through events, background work runs on queues, and SSE keeps the broker's screen live.",
+        guarantee: "Every transaction runs with the user's context, so row-level security filters even what comes through the API: a bug cannot leak data between agencies.",
+        stack: ["NestJS", "PostgreSQL", "pgvector", "BullMQ", "SSE"],
+      },
     },
     experience: {
       title: "Path",
@@ -780,125 +700,45 @@ export const content: Record<Locale, Content> = {
     },
     systemDesign: {
       title: "System design · CRM MaquinIA",
-      lead: "O backend por trás do agente: um monólito modular em NestJS sobre PostgreSQL multi-tenant, feito para que uma imobiliária nunca veja dado de outra e nenhuma mensagem se perca ou saia duas vezes.",
+      lead: "O caminho de uma mensagem do lead, da chegada à resposta, e o que garante cada trecho. O modelo interpreta e redige; quem decide é código testado.",
       authorship: "Arquitetura desenhada por mim, implementada com o time",
-      diagramLabel: "Arquitetura do CRM MaquinIA, do lead que chega até o banco",
-      anatomyTitle: "Anatomia de um módulo NestJS",
-      anatomyHeaders: { layer: "Camada", does: "Faz", doesNot: "Não faz" },
-      decisionsTitle: "Decisões",
-      decisionLabels: { problem: "Problema", choice: "Escolha", cost: "Custo" },
-      infraTitle: "Infra e qualidade",
-      layers: [
-        { name: "Lead", detail: "WhatsApp, portais imobiliários e site da imobiliária" },
+      diagramLabel: "Caminho de uma mensagem do lead pelo CRM MaquinIA, da chegada à resposta",
+      guaranteeLabel: "Garantia",
+      stages: [
         {
-          name: "Borda em camadas",
-          detail: "Cloudflare na frente da API; webhooks assinados",
+          name: "Entrada",
+          steps: [
+            { name: "Chega", detail: "WhatsApp, portais imobiliários e site da imobiliária, por webhook assinado" },
+            { name: "Agrupa", detail: "Mensagens seguidas esperam 10 s e viram um turno só" },
+          ],
+          guarantee: "Uma rajada de mensagens recebe uma resposta, não cinco.",
         },
         {
-          name: "API NestJS — monólito modular",
-          detail: "Imóveis · leads · WhatsApp · distribuição · propostas · transcrição · leitura de imagem · escuta da resposta do proprietário … Cada módulo expõe só uma fachada pública e fala com os outros por eventos (outbox).",
+          name: "Agente",
+          highlight: true,
+          steps: [
+            { name: "Entender", detail: "Um LLM lê a conversa e devolve JSON: intenção e filtros" },
+            { name: "Decidir em código", detail: "Busca por conta, RAG e regras de negócio — sem LLM" },
+            { name: "Responder", detail: "Um LLM redige só com os fatos que o código devolveu" },
+            { name: "Trava de fatos", detail: "Bloqueia o rascunho que cita algo fora desses fatos" },
+          ],
+          guarantee: `Nada inventado: num eval de ${M.evalCases} casos, a invenção caiu de ${dec(M.hallucination.from)}% para ${dec(M.hallucination.to)}%.`,
         },
         {
-          name: "Filas e tempo real",
-          detail: "BullMQ sobre Valkey alimenta um worker NestJS separado; SSE leva as atualizações para a tela do corretor",
-        },
-        {
-          name: "Agente v2",
-          detail: "Entender (LLM → JSON) → código (busca, RAG, regras) → Responder (LLM) → trava de fatos",
-        },
-        {
-          name: "Envio",
-          detail: "Fila de envio no Postgres → despachante justo por número → motor de cada número (WAHA | Evolution | Meta)",
-        },
-        {
-          name: "Dados",
-          detail: "PostgreSQL multi-tenant (Supabase) · RLS por conta · ~240 modelos de dados",
+          name: "Saída",
+          steps: [
+            { name: "Enfileira", detail: "Fila de envio no Postgres, gravada na mesma transação da resposta" },
+            { name: "Envia", detail: "Despachante justo por número → motor do número (WAHA, Evolution ou Meta)" },
+          ],
+          guarantee: "Nenhuma mensagem se perde nem sai duas vezes.",
         },
       ],
-      moduleAnatomy: [
-        {
-          layer: "Controller",
-          does: "Rota, guard de permissão, validação de contrato, sessão",
-          doesNot: "Regra de negócio ou SQL",
-        },
-        {
-          layer: "Service",
-          does: "Um método por caso de uso: abre a transação, confere o acesso, aplica as regras",
-          doesNot: "SQL — isso fica no repositório",
-        },
-        {
-          layer: "Repositório",
-          does: "Só SQL, dentro da transação que recebe",
-          doesNot: "Regra de negócio ou abrir transação",
-        },
-        {
-          layer: "Regras",
-          does: "Funções puras, cada uma com teste",
-          doesNot: "I/O — nada de banco, nada de HTTP",
-        },
-      ],
-      decisions: [
-        {
-          title: "RLS continua valendo dentro da API",
-          problem: "Um único bug na API poderia vazar dado de uma imobiliária para outra.",
-          choice: "Cada transação roda com o contexto do usuário, então a segurança por linha continua filtrando mesmo o que chega pela API.",
-          cost: "Toda tabela precisa de política, e a política precisa de teste: a CI reprova tabela sem RLS.",
-        },
-        {
-          title: "Transação passada explicitamente",
-          problem: "Com CLS ou interceptor, o que roda dentro da transação fica invisível no código.",
-          choice: "A transação é um parâmetro explícito, do service até o repositório.",
-          cost: "Um argumento a mais em cada método de repositório.",
-        },
-        {
-          title: "Fachada por módulo, eventos entre módulos",
-          problem: "Num monólito, um módulo vai mexendo no interior do outro até nada mais poder ser separado.",
-          choice: "Cada módulo expõe uma fachada pública; o que cruza módulos passa por eventos gravados num outbox.",
-          cost: "Mais fiação no começo, em troca de um monólito que pode ser dividido se um dia precisar.",
-        },
-        {
-          title: "Erro de regra vira 4xx padronizado",
-          problem: "Uma regra de negócio aplicada no banco apareceria como um 500 genérico.",
-          choice: "Um filtro de exceção traduz o código de erro do banco num 4xx padronizado, com `code` e `hint`.",
-          cost: "O mapeamento precisa crescer junto com cada regra nova.",
-        },
-        {
-          title: "Fila de envio no Postgres",
-          problem: "Mensagem de WhatsApp não pode se perder nem sair duas vezes.",
-          choice: "A fila mora no Postgres e é gravada na mesma transação de quem produz a mensagem, com idempotência, lease e fencing.",
-          cost: "Manutenção do banco: uma tabela de fila movimentada pede vacuum e controle de bloat.",
-        },
-        {
-          title: "Um motor de WhatsApp por número",
-          problem: "Trocar de provedor de WhatsApp não pode parar o atendimento.",
-          choice: "Cada número roda no próprio motor (WAHA, Evolution ou Meta) sob uma regra única, então a migração acontece número a número.",
-          cost: "Cada motor mantém o seu caminho de envio até a migração terminar.",
-        },
-        {
-          title: "Filtro exato por conta antes do vetor",
-          problem: "Numa tabela compartilhada por todas as contas, o índice vetorial sozinho traz vizinhos de outras contas.",
-          choice: "A busca por conta filtra primeiro conta e estoque, depois ordena por distância exata. O índice HNSW fica reservado para uma busca global futura.",
-          cost: "O tempo de busca cresce linearmente com o tamanho da conta.",
-        },
-        {
-          title: "Janela de 10 s antes do turno da IA",
-          problem: "Quando o lead manda várias mensagens curtas seguidas, cada uma dispararia um turno da IA.",
-          choice: "As mensagens são agrupadas por 10 segundos antes do turno da IA, e a rajada inteira recebe uma resposta só.",
-          cost: "Até 10 s de espera a mais.",
-        },
-        {
-          title: "Edge functions migrando para o NestJS",
-          problem: "Lógica dividida entre edge functions em Deno e a API NestJS significa dois runtimes para manter.",
-          choice: "As edge functions estão indo para o NestJS uma a uma, com teste de paridade antigo × novo antes de cada virada.",
-          cost: "Antigo e novo convivem até cada virada, e a migração ainda está em andamento.",
-        },
-      ],
-      infra: [
-        "Oracle Cloud com infraestrutura como código (OpenTofu), deploy sem SSH, imagem fixada por digest.",
-        "CI com lint, tipos estritos, testes e uma guarda que reprova tabela sem RLS.",
-        "Varredura de segurança automatizada no CI.",
-        "~160 edge functions, ~890 migrations, ~600 arquivos de teste de banco, ~200 testes de ponta a ponta.",
-      ],
+      foundation: {
+        name: "Por baixo de tudo",
+        detail: "Um monólito modular em NestJS sobre PostgreSQL multi-tenant. Os módulos conversam por eventos, o trabalho pesado roda em filas e o SSE mantém a tela do corretor ao vivo.",
+        guarantee: "Cada transação roda com o contexto do usuário, então a RLS filtra até o que passa pela API: um bug não vaza dado entre imobiliárias.",
+        stack: ["NestJS", "PostgreSQL", "pgvector", "BullMQ", "SSE"],
+      },
     },
     experience: {
       title: "Trajetória",

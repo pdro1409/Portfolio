@@ -52,9 +52,8 @@ describe("content", () => {
     for (const l of LOCALES) expect(content[l].experience.items[0].milestone).toContain("grounded-agent");
   });
 
-  it("system design tem 9 decisões nas duas línguas e não cita nada sensível", () => {
+  it("system design não cita nada sensível", () => {
     for (const l of LOCALES) {
-      expect(content[l].systemDesign.decisions).toHaveLength(9);
       const sd = JSON.stringify(content[l].systemDesign);
       expect(sd).not.toMatch(/\bx-[a-z]+(-[a-z]+)+\b/i);
       expect(sd).not.toMatch(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/);
@@ -62,14 +61,27 @@ describe("content", () => {
     }
   });
 
-  it("system design tem rótulos de anatomia, decisões e infra nas duas línguas", () => {
-    expect(content.en.systemDesign.decisionLabels).toEqual({ problem: "Problem", choice: "Choice", cost: "Cost" });
-    expect(content.pt.systemDesign.decisionLabels).toEqual({ problem: "Problema", choice: "Escolha", cost: "Custo" });
+  it("system design é o caminho da mensagem: 3 trechos com garantia, só o agente destacado, sem decisões", () => {
     for (const l of LOCALES) {
       const sd = content[l].systemDesign;
-      for (const label of [sd.anatomyTitle, sd.decisionsTitle, sd.infraTitle, ...Object.values(sd.anatomyHeaders)])
-        expect(label).toBeTruthy();
+      expect(sd.stages).toHaveLength(3);
+      expect(sd.stages.filter((s) => s.highlight)).toHaveLength(1);
+      expect(sd.stages[1].highlight).toBe(true);
+      for (const s of sd.stages) {
+        expect(s.steps.length).toBeGreaterThan(0);
+        expect(s.guarantee).toBeTruthy();
+      }
+      expect(sd.foundation.guarantee).toMatch(/RLS|row-level/);
+      expect(sd).not.toHaveProperty("decisions");
+      expect(sd).not.toHaveProperty("infra");
     }
+    expect(content.en.systemDesign.guaranteeLabel).toBe("Guarantee");
+    expect(content.pt.systemDesign.guaranteeLabel).toBe("Garantia");
+  });
+
+  it("garantia do agente usa os números do eval, formatados por língua", () => {
+    expect(content.en.systemDesign.stages[1].guarantee).toContain(`${METRICS.hallucination.from}%`);
+    expect(content.pt.systemDesign.stages[1].guarantee).toContain("20,8%");
   });
 
   it("destaques do GitHub nas duas línguas", () => {
