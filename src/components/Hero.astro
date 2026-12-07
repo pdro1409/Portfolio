@@ -1,6 +1,7 @@
 ---
 import HeroField from "./HeroField.tsx";
-import { getContent, PROFILE, type Locale } from "../data/content";
+import { getContent, PROFILE, RESUME, type Locale } from "../data/content";
+import { formatMetric } from "../lib/countUp";
 
 interface Props {
   locale: Locale;
@@ -32,16 +33,46 @@ const t = getContent(locale);
     </div>
 
     <div>
+      <p class="entrada text-sm font-semibold tracking-[0.01em] text-signal">
+        {t.hero.role}
+      </p>
+
       <h1
-        class="entrada entrada-2 max-w-[18ch] text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.025em] text-balance md:text-[3.9rem]"
+        class="entrada entrada-2 mt-4 max-w-[18ch] text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.025em] text-balance md:text-[3.9rem]"
       >
         {t.hero.statement}
       </h1>
 
       <p class="prosa entrada entrada-3 mt-8">{t.hero.intro}</p>
 
-      <div class="entrada entrada-3 mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-        <a href={PROFILE.resume} download class="botao-carimbo">
+      <dl
+        class="entrada entrada-3 mt-9 grid gap-y-5 border-t border-paper-edge pt-6 sm:grid-cols-3 sm:gap-x-8"
+      >
+        {
+          t.hero.metrics.map((m) => (
+            <div class="flex flex-col-reverse justify-end gap-1">
+              <dt class="text-sm leading-snug text-ink-soft">{m.label}</dt>
+              <dd class="font-display text-[1.9rem] leading-none font-semibold tracking-[-0.02em] tabular-nums">
+                {m.from !== undefined && (
+                  <span class="text-ink-soft">
+                    {formatMetric(m.from, m, locale)}
+                    <span aria-hidden="true"> → </span>
+                  </span>
+                )}
+                <span data-count={JSON.stringify(m)} data-locale={locale}>
+                  {formatMetric(m.value, m, locale)}
+                </span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="entrada entrada-4 mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="#system-design" class="botao-carimbo">
+          {t.hero.designCta}
+        </a>
+        <a href={RESUME[locale]} download class="link-tinta font-medium">
           {t.hero.resume}
         </a>
         <a
@@ -64,3 +95,30 @@ const t = getContent(locale);
     </div>
   </div>
 </section>
+
+<script>
+  import type { HeroMetric, Locale } from "../data/content";
+  import { formatMetric, frameValue } from "../lib/countUp";
+
+  const DURATION_MS = 700;
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const els = document.querySelectorAll<HTMLElement>("[data-count]");
+    const items = [...els].map((el) => ({
+      el,
+      m: JSON.parse(el.dataset.count ?? "{}") as HeroMetric,
+      locale: (el.dataset.locale ?? "en") as Locale,
+    }));
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / DURATION_MS, 1);
+      for (const { el, m, locale } of items) {
+        el.textContent = formatMetric(frameValue(m.value, progress, m.from), m, locale);
+      }
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+
+    if (items.length > 0) requestAnimationFrame(tick);
+  }
+</script>

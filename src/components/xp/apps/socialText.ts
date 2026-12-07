@@ -1,4 +1,4 @@
-import type { Locale } from "../../../data/content";
+import { METRICS, type Locale } from "../../../data/content";
 
 /**
  * Textos dos apps "sociais" (IE com o perfil, Outlook, MSN, Media Player).
@@ -18,7 +18,7 @@ const text = {
       testimonials: "depoimentos",
       projects: "meus projetos",
       fans: "fãs",
-      fansValue: "200+ clientes usando o CRM todo dia",
+      fansValue: `${METRICS.agencies} imobiliárias usando o CRM todo dia`,
       relationship: "relacionamento",
       relationshipValue: "sério com TypeScript",
       here: "aqui desde",
@@ -45,7 +45,7 @@ const text = {
     },
     msn: {
       status: "(Online)",
-      personal: "Construindo o CRM com IA que mais de 200 clientes usam",
+      personal: `Construindo a IA do CRM que ${METRICS.agencies} imobiliárias usam`,
       online: "Online",
       offline: "Offline",
       nudge: "Chamar a atenção",
@@ -54,8 +54,8 @@ const text = {
       chatWith: "Conversa com",
       says: "diz:",
       contacts: {
-        linkedin: { name: "LinkedIn", note: "vagas, recomendações, carreira", hello: "Oi! O Pedro está aberto a vagas de full stack, remoto ou em Goiânia. Quer ver o perfil completo?" },
-        github: { name: "GitHub", note: "código aberto e commits", hello: "E aí! O código aberto dele está aqui, incluindo o D.A e este site. Quer dar uma olhada?" },
+        linkedin: { name: "LinkedIn", note: "vagas, recomendações, carreira", hello: "Oi! O Pedro está aberto a vagas de AI Engineer, remoto ou em Goiânia. Quer ver o perfil completo?" },
+        github: { name: "GitHub", note: "código aberto e commits", hello: "E aí! O código aberto dele está aqui, incluindo o grounded-agent e este site. Quer dar uma olhada?" },
         email: { name: "E-mail", note: "o jeito mais rápido", hello: "Prefere e-mail? Escreve para ele, a resposta costuma ser rápida." },
       },
       reply: "Abre aí que eu já te passo o link 👉",
@@ -79,7 +79,7 @@ const text = {
       testimonials: "testimonials",
       projects: "my projects",
       fans: "fans",
-      fansValue: "200+ clients using the CRM every day",
+      fansValue: `${METRICS.agencies} real estate agencies using the CRM every day`,
       relationship: "relationship",
       relationshipValue: "serious with TypeScript",
       here: "member since",
@@ -106,7 +106,7 @@ const text = {
     },
     msn: {
       status: "(Online)",
-      personal: "Building the AI CRM 200+ clients use",
+      personal: `Building the AI of the CRM ${METRICS.agencies} real estate agencies use`,
       online: "Online",
       offline: "Offline",
       nudge: "Send a nudge",
@@ -115,8 +115,8 @@ const text = {
       chatWith: "Chatting with",
       says: "says:",
       contacts: {
-        linkedin: { name: "LinkedIn", note: "roles, recommendations, career", hello: "Hi! Pedro is open to full stack roles, remote or in Goiânia. Want to see the full profile?" },
-        github: { name: "GitHub", note: "open source and commits", hello: "Hey! His open source code lives here, including D.A and this very site. Take a look?" },
+        linkedin: { name: "LinkedIn", note: "roles, recommendations, career", hello: "Hi! Pedro is open to AI Engineer roles, remote or in Goiânia. Want to see the full profile?" },
+        github: { name: "GitHub", note: "open source and commits", hello: "Hey! His open source code lives here, including grounded-agent and this very site. Take a look?" },
         email: { name: "Email", note: "the fastest way", hello: "Rather use email? Write to him, replies are usually quick." },
       },
       reply: "Open it and I'll pass you the link 👉",

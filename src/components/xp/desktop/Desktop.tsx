@@ -132,7 +132,7 @@ export function Desktop({ locale, content, ui, drive, onViewOutside, onLogOff, o
     { id: "computer", label: ui.myComputer, icon: ICON("my-computer"), onSelect: () => open("explorer", "computer") },
     { id: "system", label: ui.systemProperties, icon: ICON("system"), onSelect: () => open("system") },
     { id: "display", label: ui.displayProperties, icon: ICON("display"), onSelect: () => open("display") },
-    { id: "resume", label: ui.resume, icon: ICON("pdf"), onSelect: openResume },
+    { id: "resume", label: ui.resume, icon: ICON("pdf"), onSelect: () => openResume(locale) },
     { id: "text", label: ui.textVersion, icon: ICON("help"), onSelect: go(ui.simpleHref) },
     { id: "lang", label: ui.otherLanguage, icon: ICON("ie"), onSelect: go(ui.otherLanguageHref) },
   ];
@@ -145,7 +145,7 @@ export function Desktop({ locale, content, ui, drive, onViewOutside, onLogOff, o
     }),
     { id: "path", label: ui.careerFolder, icon: ICON("folder"), onOpen: () => open("explorer", "path") },
     { id: "readme", label: ui.readme, icon: ICON("text"), onOpen: () => open("notepad", "readme") },
-    { id: "resume", label: ui.resume, icon: ICON("pdf"), onOpen: openResume },
+    { id: "resume", label: ui.resume, icon: ICON("pdf"), onOpen: () => openResume(locale) },
     { id: "ie", label: ui.apps.ie, icon: ICON("ie"), onOpen: () => open("ie") },
     { id: "solitaire", label: ui.apps.solitaire, icon: ICON("solitaire"), onOpen: () => open("solitaire") },
     { id: "doom", label: ui.apps.doom, icon: ICON("doom"), onOpen: () => open("doom") },

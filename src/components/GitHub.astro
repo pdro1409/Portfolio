@@ -1,0 +1,101 @@
+---
+import { getContent, PROFILE, type Locale } from "../data/content";
+import { buscarCommits, buscarRepos, tempoRelativo } from "../lib/github";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+
+// Os destaques são curados: a seção aparece mesmo sem API. Só os metadados
+// (linguagem, último push) e a lista de commits dependem da rede no build.
+const [repos, commits] = await Promise.all([
+  buscarRepos(t.github.featured),
+  buscarCommits(),
+]);
+---
+
+<section id="github" class="px-6 py-16 md:px-10 md:py-24">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
+      {t.github.title}
+    </h2>
+    <p class="prosa mt-3">{t.github.lead}</p>
+
+    <ul class="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-3">
+      {
+        repos.map((repo) => (
+          <li class="border-t border-paper-edge pt-5" data-reveal>
+            <h3 class="text-lg font-semibold tracking-[-0.015em]">
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-tinta break-words"
+              >
+                {repo.name}
+              </a>
+            </h3>
+            <p class="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">
+              {repo.description}
+            </p>
+            {(repo.language || repo.updatedAt) && (
+              <p class="mt-4 text-sm text-ink-faint">
+                {[
+                  repo.language,
+                  repo.updatedAt &&
+                    `${t.github.updated} ${tempoRelativo(repo.updatedAt, locale)}`,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      commits.length > 0 && (
+        <div class="mt-16">
+          <h3 class="text-xl font-semibold tracking-[-0.015em]">{t.now.title}</h3>
+          <p class="mt-2 text-ink-soft">{t.now.lead}</p>
+
+          <ul class="mt-6 border-t border-paper-edge">
+            {commits.map((commit) => (
+              <li class="border-b border-paper-edge">
+                <a
+                  href={commit.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                >
+                  <span class="text-sm transition-colors group-hover:text-signal sm:text-base">
+                    {commit.mensagem}
+                  </span>
+                  <span class="shrink-0 text-sm text-ink-faint">
+                    {commit.repositorio} · {tempoRelativo(commit.data, locale)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <p class="mt-8 text-sm text-ink-soft">
+      {t.now.note}{" "}
+      <a
+        href={PROFILE.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-tinta"
+      >
+        {t.now.link}
+      </a>
+    </p>
+  </div>
+</section>

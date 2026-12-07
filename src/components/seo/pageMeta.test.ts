@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getPageMeta } from "./pageMeta";
-import { LOCALES } from "./routes";
+import { DEFAULT_LOCALE, LOCALES, PAGE_PATHS } from "./routes";
 
 const PAGE_KINDS = ["home", "xp"] as const;
 
@@ -25,5 +25,14 @@ describe("getPageMeta", () => {
         getPageMeta(locale, "home").title,
       );
     }
+  });
+
+  it("serve o inglês sem prefixo e o português em /pt/", () => {
+    expect(DEFAULT_LOCALE).toBe("en");
+    expect(LOCALES).toEqual(["en", "pt"]);
+    expect(PAGE_PATHS).toEqual({
+      home: { en: "/", pt: "/pt/" },
+      xp: { en: "/xp/", pt: "/pt/xp/" },
+    });
   });
 });

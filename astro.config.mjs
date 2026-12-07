@@ -8,10 +8,10 @@ import react from "@astrojs/react";
 export default defineConfig({
   site: "https://devpdro.com.br",
 
-  // Português é o padrão e não recebe prefixo: / é PT, /en é inglês.
+  // Inglês é o padrão e não recebe prefixo: / é EN, /pt é português.
   i18n: {
-    locales: ["pt", "en"],
-    defaultLocale: "pt",
+    locales: ["en", "pt"],
+    defaultLocale: "en",
     routing: {
       prefixDefaultLocale: false,
     },

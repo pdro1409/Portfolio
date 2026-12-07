@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# documentos de trabalho locais (spec e plano), fora do repo público
+docs/superpowers/

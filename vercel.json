@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/en/", "destination": "/", "permanent": true },
+    { "source": "/en/xp", "destination": "/xp/", "permanent": true },
+    { "source": "/en/xp/", "destination": "/xp/", "permanent": true }
+  ]
+}

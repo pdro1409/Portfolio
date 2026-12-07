@@ -101,7 +101,7 @@
 }
 
 /*
- * Uma única entrada, no carregamento do hero. Nada de reveal por scroll.
+ * Entrada do hero no carregamento (.entrada) e reveal ao rolar ([data-reveal]).
  */
 @keyframes surgir {
   from {
@@ -119,11 +119,41 @@
 }
 
 .entrada-2 {
-  animation-delay: 0.1s;
+  animation-delay: 0.08s;
 }
 
 .entrada-3 {
-  animation-delay: 0.2s;
+  animation-delay: 0.16s;
+}
+
+.entrada-4 {
+  animation-delay: 0.24s;
+}
+
+/*
+ * Reveal ao rolar: só esconde sob .js-reveal, que src/lib/reveal.ts põe no <html>.
+ * Sem JS ou com reduce-motion a classe nunca entra, então nada fica invisível.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal [data-reveal] {
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .js-reveal [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Impressão: tudo visível, mesmo o que ainda não entrou na tela. */
+@media print {
+  .js-reveal [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

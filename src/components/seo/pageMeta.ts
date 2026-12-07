@@ -15,12 +15,12 @@ const XP_META: Readonly<Record<Locale, Omit<PageMeta, "ogAlt">>> = {
   pt: {
     title: "Pedro Augusto — portfólio interativo (Windows XP)",
     description:
-      "Versão interativa do portfólio de Pedro Augusto, desenvolvedor full stack em Goiânia: um desktop no estilo Windows XP com projetos, currículo e jogos.",
+      "Versão interativa do portfólio de Pedro Augusto, AI Engineer em Goiânia: um desktop no estilo Windows XP com projetos, currículo e jogos.",
   },
   en: {
     title: "Pedro Augusto — interactive portfolio (Windows XP)",
     description:
-      "Interactive version of the portfolio of Pedro Augusto, full stack developer in Goiânia, Brazil: a Windows XP-style desktop with projects, résumé and games.",
+      "Interactive version of the portfolio of Pedro Augusto, AI Engineer in Goiânia, Brazil: a Windows XP-style desktop with projects, résumé and games.",
   },
 };
 

@@ -1,6 +1,6 @@
 ---
 import CopyEmail from "./CopyEmail.tsx";
-import { getContent, PROFILE, type Locale } from "../data/content";
+import { getContent, PROFILE, RESUME, type Locale } from "../data/content";
 
 interface Props {
   locale: Locale;
@@ -37,7 +37,7 @@ const t = getContent(locale);
     </div>
 
     <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-      <a href={PROFILE.resume} download class="botao-carimbo">
+      <a href={RESUME[locale]} download class="botao-carimbo">
         {t.contact.resume}
       </a>
       <a

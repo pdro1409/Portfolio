@@ -1,0 +1,161 @@
+---
+import { getContent, type Locale } from "../data/content";
+import { isHighlightLayer, splitInlineCode, splitModules } from "../lib/systemDesign";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const sd = t.systemDesign;
+
+const camadas = sd.layers.map((layer, indice) => {
+  const destaque = isHighlightLayer(layer.name);
+  return {
+    ...layer,
+    destaque,
+    modulos: destaque ? splitModules(layer.detail) : null,
+    ehUltima: indice === sd.layers.length - 1,
+  };
+});
+
+const rotulos = sd.decisionLabels;
+---
+
+<section id="system-design" class="px-6 py-16 md:px-10 md:py-24">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
+      {sd.title}
+    </h2>
+    <p class="mt-4 inline-block border border-paper-edge px-3 py-1 text-sm text-ink-soft">
+      {sd.authorship}
+    </p>
+    <p class="prosa mt-5">{sd.lead}</p>
+
+    {/*
+      Diagrama em texto real: uma régua vertical liga as camadas, do lead que
+      chega até o banco. Só a camada da API NestJS leva o sinal.
+    */}
+    <ol aria-label={sd.diagramLabel} class="mt-14 max-w-3xl" data-reveal>
+      {
+        camadas.map((camada) => (
+          <li
+            class:list={[
+              "relative border-l border-paper-edge pl-7 sm:pl-8",
+              camada.ehUltima ? "border-l-transparent pb-0" : "pb-9",
+            ]}
+          >
+            <span
+              class:list={[
+                "absolute top-1.5 -left-[5.5px] h-2.5 w-2.5 rounded-full ring-4 ring-paper",
+                camada.destaque ? "bg-signal" : "bg-ink-faint",
+              ]}
+              aria-hidden="true"
+            />
+
+            {camada.destaque && camada.modulos ? (
+              <div class="border-2 border-signal bg-paper-deep p-4 sm:p-5">
+                <p class="font-semibold tracking-[-0.01em] text-ink">{camada.name}</p>
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                  {camada.modulos.modules.map((modulo) => (
+                    <li class="border border-paper-edge bg-paper px-2 py-0.5 text-xs text-ink-soft">
+                      {modulo}
+                    </li>
+                  ))}
+                  <li class="px-1 py-0.5 text-xs text-ink-faint" aria-hidden="true">
+                    …
+                  </li>
+                </ul>
+                <p class="mt-3 text-sm leading-relaxed text-ink-soft">{camada.modulos.note}</p>
+              </div>
+            ) : (
+              <>
+                <p class="font-semibold tracking-[-0.01em]">{camada.name}</p>
+                <p class="mt-1 text-sm leading-relaxed text-ink-soft">{camada.detail}</p>
+              </>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-20 grid gap-6 md:grid-cols-[17rem_1fr] md:gap-14" data-reveal>
+      <h3 class="text-xl font-semibold tracking-[-0.015em]">{sd.anatomyTitle}</h3>
+      <div
+        class="-mx-6 overflow-x-auto px-6 md:mx-0 md:px-0"
+        role="region"
+        aria-label={sd.anatomyTitle}
+        tabindex="0"
+      >
+        <table class="w-full min-w-[34rem] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-ink/20 text-ink-soft">
+              <th scope="col" class="py-2 pr-4 font-medium">{sd.anatomyHeaders.layer}</th>
+              <th scope="col" class="py-2 pr-4 font-medium">{sd.anatomyHeaders.does}</th>
+              <th scope="col" class="py-2 font-medium">{sd.anatomyHeaders.doesNot}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              sd.moduleAnatomy.map((linha) => (
+                <tr class="border-b border-paper-edge align-top last:border-0">
+                  <th scope="row" class="py-3 pr-4 font-semibold whitespace-nowrap text-ink">
+                    {linha.layer}
+                  </th>
+                  <td class="py-3 pr-4 text-ink-soft">{linha.does}</td>
+                  <td class="py-3 text-ink-soft">{linha.doesNot}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="mt-20 text-xl font-semibold tracking-[-0.015em]">{sd.decisionsTitle}</h3>
+    <ol class="mt-8 grid gap-x-14 gap-y-12 md:grid-cols-2">
+      {
+        sd.decisions.map((decisao, indice) => (
+          <li class="border-t border-paper-edge pt-5" data-reveal>
+            <p class="text-sm text-ink-faint tabular-nums">{String(indice + 1).padStart(2, "0")}</p>
+            <h4 class="mt-1 text-lg font-semibold tracking-[-0.015em]">{decisao.title}</h4>
+            <dl class="mt-4 space-y-3 text-[0.95rem] leading-relaxed">
+              {(
+                [
+                  [rotulos.problem, decisao.problem],
+                  [rotulos.choice, decisao.choice],
+                  [rotulos.cost, decisao.cost],
+                ] as const
+              ).map(([rotulo, texto]) => (
+                <div class="sm:grid sm:grid-cols-[5.5rem_1fr] sm:gap-4">
+                  <dt class="text-sm font-medium text-ink-soft">{rotulo}</dt>
+                  <dd class="text-ink-soft">
+                    {splitInlineCode(texto).map((trecho) =>
+                      trecho.code ? (
+                        <code class="bg-paper-deep font-sans px-1 py-px text-[0.9em] text-ink">{trecho.text}</code>
+                      ) : (
+                        trecho.text
+                      ),
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-20 grid gap-6 md:grid-cols-[17rem_1fr] md:gap-14" data-reveal>
+      <h3 class="text-xl font-semibold tracking-[-0.015em]">{sd.infraTitle}</h3>
+      <ul class="space-y-3 text-[0.95rem] leading-relaxed text-ink-soft">
+        {
+          sd.infra.map((linha) => (
+            <li class="border-l border-paper-edge pl-4">{linha}</li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
